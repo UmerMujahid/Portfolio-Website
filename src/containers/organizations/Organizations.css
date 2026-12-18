@@ -1,20 +1,23 @@
-.organizations-header {
-  font-size: 40px;
-  line-height: 1.1;
-  font-family: "Google Sans Regular";
-  text-align: center;
-  margin-left: 10px;
-  margin-right: 10px;
+.orgs-section {
+  margin-top: 52px;
 }
 
-@media (max-width: 1380px) {
-  .organizations-header {
-    font-size: 35px;
-  }
+.orgs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
-@media (max-width: 768px) {
-  .organizations-header {
-    font-size: 25px;
-  }
+.orgs-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.orgs-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
 }

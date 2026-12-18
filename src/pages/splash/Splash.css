@@ -1,0 +1,153 @@
+.splash-screen {
+  min-height: 100dvh;
+  width: 100%;
+  background-color: #0b0908;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 420ms var(--ease);
+}
+
+.splash-screen.is-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.splash-screen.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 146, 68, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    #000 20%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    #000 20%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.splash-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 520px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 122, 26, 0.16) 0%,
+    rgba(11, 9, 8, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.splash-center {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.splash-role {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin: 0;
+  opacity: 0;
+  animation: splashFade 0.6s var(--ease) 0.9s both;
+}
+
+.splash-progress-track {
+  width: 180px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.splash-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--orange-deep), var(--orange-2));
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgress 3.2s cubic-bezier(0.32, 0.04, 0.58, 1) 0.15s both;
+}
+
+.splash-skip-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 4;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--orange-line);
+  background-color: rgba(20, 16, 14, 0.8);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.splash-skip-btn:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+
+@keyframes splashFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-role,
+  .splash-progress-bar {
+    animation: none;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

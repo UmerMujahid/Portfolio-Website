@@ -1,27 +1,22 @@
-import React, { Component } from "react";
+import React from "react";
 import "./Certifications.css";
-
 import { certifications } from "../../portfolio";
 import CertificationCard from "../../components/certificationCard/CertificationCard";
 
-class Certifications extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="main" id="certs">
-        <div className="certs-header-div">
-          <h1 className="certs-header" style={{ color: theme.text }}>
-            Certifications
-          </h1>
-        </div>
-        <div className="certs-body-div">
-          {certifications.certifications.map((cert) => {
-            return <CertificationCard certificate={cert} theme={theme} />;
-          })}
-        </div>
+export default function Certifications() {
+  return (
+    <section className="certs-section" id="certs">
+      <div className="certs-section-header">
+        <h2 className="certs-section-title">Certifications & honors</h2>
+        <span className="certs-section-count tabular">
+          {certifications.certifications.length} credentials
+        </span>
       </div>
-    );
-  }
+      <div className="certs-grid">
+        {certifications.certifications.map((cert, idx) => (
+          <CertificationCard key={idx} certificate={cert} />
+        ))}
+      </div>
+    </section>
+  );
 }
-
-export default Certifications;

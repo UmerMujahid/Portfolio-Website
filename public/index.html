@@ -2,87 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- <link rel="icon" href="%PUBLIC_URL%/favicon1.ico" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0908" />
+    <meta name="author" content="Umer Mujahid" />
     <meta
-      name="Umer Mujahid's Portfolio"
-      content="Portfolio content"
+      name="description"
+      content="Umer Mujahid — AI/ML & Full Stack Engineer. CS undergraduate at FAST-NUCES building multi-agent LLM workflows, BioBERT clinical NLP pipelines, and full-stack web applications."
+      property="og:description"
     />
-    <meta property="og:title" content="Umer Mujahid Portfolio" />
+    <meta property="og:title" content="Umer Mujahid — AI/ML & Full Stack Engineer" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://umer-mujahid.vercel.app/" />
-    <meta name="description" content="Umer Mujahid's Personal Portfolio Website" property="og:description">
-    <meta property="og:image" content="https://umer-mujahid.vercel.app/thumbnail.png">
-    <meta name="keywords" content="Umer Mujahid, PortFolio, MasterPortfolio, Umer Mujahid's Portfolio" />
-    <meta name="author" content="Umer Mujahid" />
-    <meta name="application-name" content="Umer Mujahid's PortFolio" />
+    <meta property="og:image" content="https://umer-mujahid.vercel.app/thumbnail.png" />
+    <meta name="keywords" content="Umer Mujahid, AI ML Engineer, Full Stack Developer, FAST-NUCES, Portfolio" />
+    <meta name="application-name" content="Umer Mujahid Portfolio" />
 
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/myimage2.png">
-    <link rel="icon" href="%PUBLIC_URL%/myimage2.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="%PUBLIC_URL%/myimage2.png">
-    <meta name="theme-color" content="#0d0e12">
-
-    <!-- Google Fonts: JetBrains Mono + Inter (Cyber theme) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!--Adsense Advertisement-->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({
-        google_ad_client: "ca-pub-8856447829714090",
-        enable_page_level_ads: true
-      });
-    </script>
-
-    <!-- Global site tag (gtag.js) - Google Ads: 825508380 --> <script async src="https://www.googletagmanager.com/gtag/js?id=AW-825508380"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-825508380'); </script>
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-158726526-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-
-      gtag('config', 'UA-158726526-1');
-    </script>
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/myimage2.png" />
+    <link rel="icon" href="%PUBLIC_URL%/myimage2.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="msapplication-TileColor" content="#141415" />
+    <meta name="msapplication-TileImage" content="%PUBLIC_URL%/myimage2.png" />
+
+    <!-- Google Fonts: Outfit (UI + headlines) + Anton (outlined display words) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
     <script src="https://code.iconify.design/1/1.0.4/iconify.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvasjs/1.7.0/canvasjs.min.js"></script>
-    
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Umer Mujahid's Portfolio</title>
+    <title>Umer Mujahid — Portfolio</title>
     <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // MIT License
-      // https://github.com/rafgraph/spa-github-pages
-      // This script checks to see if a redirect is present in the query string,
-      // converts it back into the correct url and adds it to the
-      // browser's history using window.history.replaceState(...),
-      // which won't cause the browser to attempt to load the new url.
-      // When the single page app is loaded further down in this file,
-      // the correct url will be waiting in the browser's history for
-      // the single page app to route accordingly.
       (function (l) {
         if (l.search[1] === "/") {
           var decoded = l.search
@@ -104,15 +60,5 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

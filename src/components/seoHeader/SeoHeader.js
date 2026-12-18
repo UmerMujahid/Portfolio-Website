@@ -6,49 +6,48 @@ import {
   socialMediaLinks,
   experience,
   contactPageData,
+  contactInfo,
   certifications,
 } from "../../portfolio.js";
 
 function SeoHeader() {
-  let sameAs = [];
-  socialMediaLinks
+  const sameAs = socialMediaLinks
     .filter(
       (media) =>
         !(media.link.startsWith("tel") || media.link.startsWith("mailto"))
     )
-    .forEach((media) => {
-      sameAs.push(media.link);
-    });
+    .map((media) => media.link);
 
-  let mail = socialMediaLinks
-    .find((media) => media.link.startsWith("mailto"))
-    ?.link.substring("mailto:".length);
-  let job = experience.sections?.find((section) => section.work)
-    ?.experiences?.[0];
+  const internships = experience.sections?.find(
+    (section) => section.title === "Internships"
+  )?.experiences;
+  const work = experience.sections?.find((section) => section.work)
+    ?.experiences;
+  const latestRole = (internships && internships[0]) || (work && work[0]);
 
-  let credentials = [];
-  certifications.certifications.forEach((certification) => {
-    credentials.push({
-      "@context": "https://schema.org",
-      "@type": "EducationalOccupationalCredential",
-      url: certification.certificate_link,
-      name: certification.title,
-      description: certification.subtitle,
-    });
-  });
+  const credentials = certifications.certifications.map((certification) => ({
+    "@context": "https://schema.org",
+    "@type": "EducationalOccupationalCredential",
+    url: certification.certificate_link,
+    name: certification.title,
+    description: certification.subtitle,
+  }));
+
   const data = {
     "@context": "https://schema.org/",
     "@type": "Person",
     name: greeting.title,
     url: seo?.og?.url,
-    email: mail,
+    email: contactInfo.email_address,
     telephone: contactPageData.phoneSection?.subtitle,
-    sameAs: sameAs,
-    jobTitle: job?.title,
-    worksFor: {
-      "@type": "Organization",
-      name: job?.company,
-    },
+    sameAs,
+    jobTitle: latestRole?.title || greeting.nickname,
+    worksFor: latestRole?.company
+      ? {
+          "@type": "Organization",
+          name: latestRole.company,
+        }
+      : undefined,
     address: {
       "@type": "PostalAddress",
       addressLocality: contactPageData.addressSection?.locality,
@@ -59,6 +58,7 @@ function SeoHeader() {
     },
     hasCredential: credentials,
   };
+
   return (
     <Helmet>
       <title>{seo.title}</title>

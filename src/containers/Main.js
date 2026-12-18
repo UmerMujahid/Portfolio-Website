@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { Route, Switch, BrowserRouter, Redirect } from "react-router-dom";
 import Home from "../pages/home/HomeComponent";
+import Splash from "../pages/splash/Splash";
 import Education from "../pages/education/EducationComponent";
 import Experience from "../pages/experience/Experience";
 import Opensource from "../pages/opensource/Opensource";
@@ -34,7 +35,11 @@ export default class Main extends Component {
       <BrowserRouter basename="/">
         <ScrollToTop />
         <Switch>
-          <Redirect from="/" exact to="/home" />
+          <Route path="/" exact render={() => <Redirect to="/home" />} />
+          <Route
+            path="/splash"
+            render={(props) => <Splash {...props} theme={this.props.theme} />}
+          />
           <Route
             path="/home"
             render={(props) => <Home {...props} theme={this.props.theme} />}
@@ -62,7 +67,6 @@ export default class Main extends Component {
             path="/contact"
             render={(props) => <Contact {...props} theme={this.props.theme} />}
           />
-
           <Route
             path="/projects"
             render={(props) => <Projects {...props} theme={this.props.theme} />}

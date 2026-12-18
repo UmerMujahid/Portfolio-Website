@@ -1,86 +1,74 @@
 import React from "react";
 import "./TopLanguages.css";
-import ProjectsData from "../../shared/opensource/projects.json";
+import RepositoriesData from "../../shared/opensource/repositories.json";
 
-export default function TopLanguages(props) {
-  const theme = props.theme;
-
-  // Dynamically calculate language frequencies
+export default function TopLanguages() {
   const languageCounts = {};
   let totalCount = 0;
 
-  ProjectsData.data.forEach((repo) => {
-    if (repo.languages && Array.isArray(repo.languages)) {
-      repo.languages.forEach((lang) => {
-        languageCounts[lang.name] = (languageCounts[lang.name] || 0) + 1;
-        totalCount++;
-      });
-    }
+  (RepositoriesData.data || []).forEach((repo) => {
+    const nodes = (repo.languages && repo.languages.nodes) || [];
+    nodes.forEach((lang) => {
+      languageCounts[lang.name] = (languageCounts[lang.name] || 0) + 1;
+      totalCount++;
+    });
   });
 
-  // Convert to array, calculate percentage, and sort descending
   const languageList = Object.keys(languageCounts)
     .map((name) => {
       const count = languageCounts[name];
-      const percentage = Math.round((count / totalCount) * 100);
-
-      // Assign sleek matching colors for languages
-      let color = "#3b82f6"; // Default blue
-      if (name === "Python") color = "#3776AB";
-      else if (name === "JavaScript") color = "#F7DF1E";
-      else if (name === "HTML") color = "#E34F26";
-      else if (name === "CSS") color = "#1572B6";
-      else if (name === "Jupyter Notebook") color = "#DA5B0B";
-
-      return { name, percentage, color };
+      const percentage = totalCount
+        ? Math.round((count / totalCount) * 100)
+        : 0;
+      return { name, count, percentage };
     })
-    .sort((a, b) => b.percentage - a.percentage);
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
 
-  const isBlueTheme = theme.body === "#EDF9FE";
-  const cardBg = isBlueTheme ? "#E8F5FD" : theme.compImgHighlight;
-  const cardBorder = isBlueTheme ? "#A6E1FA" : theme.imageHighlight;
+  const maxCount = languageList.length ? languageList[0].count : 1;
 
   return (
-    <div
-      className="top-languages-card"
-      style={{
-        backgroundColor: cardBg,
-        borderColor: cardBorder,
-      }}
-    >
-      <h2 className="languages-card-title" style={{ color: theme.text }}>
-        Top Languages Used
-      </h2>
-      <div className="languages-bar-container">
-        {languageList.map((lang, idx) => (
-          <div key={idx} className="language-row">
-            <div className="language-info">
-              <span className="language-name" style={{ color: theme.text }}>
-                {lang.name}
-              </span>
-              <span
-                className="language-percentage"
-                style={{ color: theme.secondaryText }}
-              >
-                {lang.percentage}%
-              </span>
-            </div>
-            <div
-              className="progress-bg"
-              style={{ backgroundColor: theme.jacketColor + "44" }}
-            >
-              <div
-                className="progress-fill"
-                style={{
-                  width: `${lang.percentage}%`,
-                  backgroundColor: lang.color,
-                  boxShadow: `0 0 10px ${lang.color}88`,
-                }}
-              ></div>
-            </div>
-          </div>
-        ))}
+    <div className="lang-panel">
+      <div className="lang-panel-header">
+        <h2 className="lang-panel-title">Languages by repo</h2>
+        <span className="lang-panel-meta tabular">
+          Top {languageList.length}
+        </span>
       </div>
+
+      {languageList.length > 0 ? (
+        <div className="lang-rows">
+          {languageList.map((lang, idx) => {
+            const widthPct = Math.max(
+              8,
+              Math.round((lang.count / maxCount) * 100)
+            );
+            return (
+              <div key={lang.name} className="lang-row">
+                <div className="lang-row-top">
+                  <span className="lang-row-name">{lang.name}</span>
+                  <span className="lang-row-stats tabular">
+                    {lang.count} repos · {lang.percentage}%
+                  </span>
+                </div>
+                <div className="lang-bar-track">
+                  <div
+                    className={`lang-bar-fill ${idx === 0 ? "is-primary" : ""}`}
+                    style={{ width: `${widthPct}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <p className="empty-state-title">No language data yet</p>
+          <p className="empty-state-desc">
+            Language distribution updates automatically with repository sync.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,175 @@
+/* ==========================================================
+   WHITE "MY WORK EXPERIENCE" TIMELINE (Reference #2 bottom)
+   ========================================================== */
+
+.home-exp-section {
+  background-color: #ffffff;
+  color: #171717;
+  padding: 88px 0 84px;
+}
+
+.home-exp-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.home-exp-title {
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #273244;
+  margin-bottom: 10px;
+}
+
+.home-exp-sub {
+  font-size: 16px;
+  color: #5a5550;
+}
+
+.home-exp-timeline {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-exp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.25fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.home-exp-left {
+  text-align: right;
+  padding-bottom: 44px;
+}
+
+.home-exp-company {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #273244;
+  margin-bottom: 6px;
+}
+
+.home-exp-duration {
+  font-size: 14.5px;
+  color: #667085;
+}
+
+.home-exp-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+}
+
+.home-exp-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed #273244;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.home-exp-node::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #273244;
+}
+
+.home-exp-line {
+  width: 0;
+  flex: 1;
+  border-left: 2px dashed rgba(39, 50, 68, 0.35);
+  margin: 4px 0;
+}
+
+.home-exp-right {
+  text-align: left;
+  padding-bottom: 44px;
+}
+
+.home-exp-role {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #273244;
+  margin-bottom: 8px;
+}
+
+.home-exp-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #667085;
+}
+
+.home-exp-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.home-exp-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background-color: #171717;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease), transform 150ms var(--ease);
+}
+
+.home-exp-more-btn:hover {
+  background-color: var(--orange);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .home-exp-section {
+    padding: 56px 0 64px;
+  }
+
+  .home-exp-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .home-exp-left {
+    grid-column: 2;
+    text-align: left;
+    padding-bottom: 4px;
+  }
+
+  .home-exp-center {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .home-exp-right {
+    grid-column: 2;
+    padding-bottom: 32px;
+  }
+
+  .home-exp-company,
+  .home-exp-role {
+    font-size: 19px;
+  }
+}

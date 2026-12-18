@@ -1,8 +1,9 @@
 import React, { Component } from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import EmberHero from "../../components/emberHero/EmberHero";
 import "./Resume.css";
-import myResumePdf from "../../assets/docs/AI_Resume_2.pdf";
+import myResumePdf from "../../assets/docs/AI_Resume_3.pdf";
 import { Document, Page, pdfjs } from "react-pdf";
 import Button from "../../components/button/Button";
 import { greeting } from "../../portfolio";
@@ -35,12 +36,12 @@ export default class ResumePage extends Component {
     const width = window.innerWidth;
     let pageWidth;
 
-    if (width > 1200) {
-      pageWidth = 930;
+    if (width > 1120) {
+      pageWidth = 880;
     } else if (width > 768) {
-      pageWidth = 700;
+      pageWidth = Math.min(720, width - 96);
     } else {
-      pageWidth = width * 0.9;
+      pageWidth = Math.max(280, width - 56);
     }
 
     this.setState({ pageWidth });
@@ -57,7 +58,8 @@ export default class ResumePage extends Component {
   onDocumentLoadError = (error) => {
     console.error("Error loading PDF:", error);
     this.setState({
-      error: "Failed to load resume. Please try again later.",
+      error:
+        "Unable to render the PDF preview right now. Use Download PDF above.",
       isLoading: false,
     });
   };
@@ -75,118 +77,117 @@ export default class ResumePage extends Component {
   };
 
   render() {
-    const theme = this.props.theme;
     const { pageWidth, numPages, currentPage, isLoading, error } = this.state;
 
     return (
-      <div className="resume-main">
-        <Header theme={theme} />
-        <div className="resume-view">
-          <div>
-            {/* Download Button */}
-            <div className="download-btn">
-              <Button
-                text="📃 Download Resume"
-                newTab={true}
-                href={greeting.resumeLink}
-                theme={theme}
-              />
-            </div>
+      <div className="page-shell">
+        <Header theme={this.props.theme} />
+        <main id="main-content" className="page-main">
+          <EmberHero
+            word="RESUME"
+            eyebrow="Curriculum Vitae · PDF"
+            title="My"
+            highlight="Resume"
+            description="Complete summary of BS Computer Science at FAST-NUCES, AI/ML & Full Stack internships, flagship projects, and technical stack."
+          >
+            <Button
+              text="Download PDF"
+              newTab={true}
+              href={greeting.resumeLink}
+              variant="primary"
+              icon={<span aria-hidden="true">↓</span>}
+            />
+          </EmberHero>
 
-            {/* Loading State */}
-            {isLoading && !error && (
-              <div className="resume-loading">
-                <div className="loading-spinner"></div>
-                <p>Loading resume...</p>
-              </div>
-            )}
+          <section className="ember-section wrap">
+            <div className="resume-viewer-card">
+              {isLoading && !error && (
+                <div className="resume-skeleton" aria-label="Loading document">
+                  <div className="skel-line skel-title" />
+                  <div className="skel-line skel-sub" />
+                  <div className="skel-block" />
+                  <div className="skel-block" />
+                  <div className="skel-block skel-short" />
+                </div>
+              )}
 
-            {/* Error State */}
-            {error && (
-              <div className="resume-error">
-                <svg
-                  className="error-icon"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  width="48"
-                  height="48"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <p>{error}</p>
-                <button
-                  onClick={() => window.location.reload()}
-                  className="retry-btn"
-                  aria-label="Reload resume"
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
+              {error && (
+                <div className="resume-status">
+                  <p>{error}</p>
+                  <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="ui-btn ui-btn-secondary"
+                  >
+                    Reload preview
+                  </button>
+                </div>
+              )}
 
-            {/* PDF Document */}
-            {!error && (
-              <div className="resume-page">
-                <Document
-                  file={myResumePdf}
-                  onLoadSuccess={this.onDocumentLoadSuccess}
-                  onLoadError={this.onDocumentLoadError}
-                  loading={
-                    <div className="resume-loading">
-                      <div className="loading-spinner"></div>
-                      <p>Loading resume...</p>
+              {!error && (
+                <div className="resume-page">
+                  <Document
+                    file={myResumePdf}
+                    onLoadSuccess={this.onDocumentLoadSuccess}
+                    onLoadError={this.onDocumentLoadError}
+                    loading={
+                      <div
+                        className="resume-skeleton"
+                        aria-label="Loading document"
+                      >
+                        <div className="skel-line skel-title" />
+                        <div className="skel-line skel-sub" />
+                        <div className="skel-block" />
+                      </div>
+                    }
+                  >
+                    {pageWidth && (
+                      <Page
+                        pageNumber={currentPage}
+                        width={pageWidth}
+                        loading={
+                          <div
+                            className="resume-skeleton"
+                            aria-label="Loading page"
+                          >
+                            <div className="skel-line skel-title" />
+                            <div className="skel-block" />
+                          </div>
+                        }
+                      />
+                    )}
+                  </Document>
+
+                  {numPages && numPages > 1 && (
+                    <div className="pagination-controls">
+                      <button
+                        type="button"
+                        onClick={this.goToPreviousPage}
+                        disabled={currentPage === 1}
+                        className="pagination-btn"
+                      >
+                        Previous
+                      </button>
+                      <span className="page-info tabular" aria-live="polite">
+                        Page {currentPage} of {numPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={this.goToNextPage}
+                        disabled={currentPage === numPages}
+                        className="pagination-btn"
+                      >
+                        Next
+                      </button>
                     </div>
-                  }
-                >
-                  {pageWidth && (
-                    <Page
-                      pageNumber={currentPage}
-                      width={pageWidth}
-                      loading={
-                        <div className="page-loading">
-                          <div className="loading-spinner"></div>
-                        </div>
-                      }
-                    />
                   )}
-                </Document>
-
-                {/* Pagination Controls */}
-                {numPages && numPages > 1 && (
-                  <div className="pagination-controls">
-                    <button
-                      onClick={this.goToPreviousPage}
-                      disabled={currentPage === 1}
-                      className="pagination-btn"
-                      aria-label="Previous page"
-                    >
-                      ← Previous
-                    </button>
-                    <span className="page-info" aria-live="polite">
-                      Page {currentPage} of {numPages}
-                    </span>
-                    <button
-                      onClick={this.goToNextPage}
-                      disabled={currentPage === numPages}
-                      className="pagination-btn"
-                      aria-label="Next page"
-                    >
-                      Next →
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-        <Footer theme={theme} onToggle={this.props.onToggle} />
-        <TopButton theme={theme} />
+                </div>
+              )}
+            </div>
+          </section>
+        </main>
+        <Footer theme={this.props.theme} />
+        <TopButton theme={this.props.theme} />
       </div>
     );
   }

@@ -1,122 +1,140 @@
-.repo-card-div {
-  color: rgb(88, 96, 105);
-  box-shadow: rgba(0, 0, 0, 0.2) 0px 10px 30px -15px;
-  padding: 2rem;
-  cursor: pointer;
-  flex: 1 1 25%;
-}
-.repo-card-div:hover {
-  box-shadow: rgba(0, 0, 0, 0.2) 0px 20px 30px -10px;
+.project-card-span {
+  grid-column: span 2;
 }
 
-.repo-stats {
+.ember-project-card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
   display: flex;
-  -webkit-box-pack: justify;
+  flex-direction: column;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 22, 19, 0.92) 0%,
+    rgba(17, 13, 11, 0.96) 100%
+  );
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.ember-project-card:hover {
+  border-color: rgba(255, 136, 52, 0.52);
+  color: var(--ink);
+}
+
+.ember-project-card.is-featured {
+  padding: 32px;
+  border-color: var(--orange-line);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 122, 26, 0.1) 0%,
+    rgba(20, 16, 14, 0.96) 52%,
+    rgba(17, 13, 11, 0.98) 100%
+  );
+}
+
+.ember-project-top {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 13px;
-  color: rgb(106, 115, 125);
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.repo-left-stat {
-  -webkit-box-flex: 1;
-  flex-grow: 1;
-  display: flex;
-}
-
-.language-color {
-  width: 10px;
-  height: 10px;
-  background-color: blue;
-  margin-right: 0.25rem;
-  border-radius: 100%;
-}
-
-.repo-left-stat span {
-  display: flex;
-  -webkit-box-align: center;
+.ember-project-badges {
+  display: inline-flex;
   align-items: center;
-  margin-right: 0.75rem;
+  gap: 10px;
 }
 
-.repo-name-div {
+.ember-project-index {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--orange);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-line);
+}
+
+.ember-project-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.ember-project-title {
+  font-size: 20px;
+  line-height: 1.28;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+  word-break: break-word;
+  transition: color 180ms var(--ease);
+}
+
+.ember-project-card.is-featured .ember-project-title {
+  font-size: 24px;
+}
+
+.ember-project-card:hover .ember-project-title {
+  color: var(--orange-2);
+}
+
+.ember-project-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-bottom: 22px;
+  max-width: 68ch;
+  flex: 1;
+}
+
+.ember-project-bottom {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
 }
 
-.repo-svg {
-  margin-right: 0.5rem;
-  min-width: 16px;
+.ember-project-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease);
 }
 
-.repo-name {
-  text-align: left;
-  color: rgb(36, 41, 46);
-  font-family: "Google Sans Regular";
-  margin-bottom: 0.75rem;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  overflow: hidden;
-  line-height: 1.2;
-  margin: 0px;
-}
-
-.repo-star-svg {
-  margin-right: 0.3rem;
-}
-
-.repo-description {
-  overflow: hidden;
-  text-align: left;
-  display: -webkit-box;
-  font-family: "Google Sans Regular";
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  margin-top: 0.8rem;
-}
-
-.repo-details {
-  display: flex;
-  flex-direction: row;
-}
-
-.repo-creation-date {
-  margin: 0;
-  font-family: "Google Sans Regular";
-  font-weight: 400;
-  margin-left: 0px;
-  margin-right: auto;
-}
-
-.repo-languages {
-  margin-left: auto;
-  margin-right: 0px;
-}
-
-@media (max-width: 1200px) {
-  .repo-card-div {
-    flex: 1 1 40%;
-  }
+.ember-project-card:hover .ember-project-arrow {
+  background-color: var(--orange);
 }
 
 @media (max-width: 768px) {
-  .repo-card-div {
-    flex: 1 1 100%;
+  .project-card-span {
+    grid-column: span 1;
   }
 
-  .repo-name {
-    font-size: 16px;
+  .ember-project-card,
+  .ember-project-card.is-featured {
+    padding: 20px;
   }
 
-  .repo-description {
-    font-size: 14px;
-  }
-
-  .repo-details {
-    flex-direction: column;
-  }
-
-  .repo-creation-date {
-    font-size: 14px;
+  .ember-project-card.is-featured .ember-project-title {
+    font-size: 20px;
   }
 }

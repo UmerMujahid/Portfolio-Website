@@ -3,15 +3,21 @@ import "./Skills.css";
 import SkillSection from "./SkillSection";
 
 export default function Skills(props) {
-  const theme = props.theme;
   return (
-    <div className="main" id="skills">
-      <div className="skills-header-div">
-        <h1 className="skills-header" style={{ color: theme.imageHighlight }}>
-          What I Do?
-        </h1>
+    <section className="services-band" id="skills">
+      <div className="wrap services-inner">
+        <div className="services-header">
+          <h2 className="sec-title">
+            My <span className="hl">Expertise</span>
+          </h2>
+          <p className="services-intro">
+            Combining multi-agent AI engineering, clinical NLP research, and
+            full-stack web systems to ship reliable, real-world software.
+          </p>
+        </div>
+
+        <SkillSection theme={props.theme} />
       </div>
-      <SkillSection theme={theme} />
-    </div>
+    </section>
   );
 }

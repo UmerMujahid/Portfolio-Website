@@ -1,13 +1,135 @@
 {
   "data": [
     {
-      "id": "R_kgDOQlhuYg",
-      "name": "NLP-Project-Clinical-Inheritance-Patterns",
-      "createdAt": "2025-12-09T14:06:39Z",
-      "url": "https://github.com/UmerMujahid/NLP-Project-Clinical-Inheritance-Patterns",
-      "description": "An NLP framework for extracting family medical history and inferring hereditary disease risk from unstructured clinical text using Transformers (BioBERT), Deep Learning, and ML",
+      "id": "R_kgDOV2vxqw",
+      "name": "SemiFedFlood",
+      "createdAt": "2026-11-21T15:40:59Z",
+      "url": "https://github.com/UmerMujahid/SemiFedFlood",
+      "description": "Research code for semi-supervised federated flood-area segmentation across distributed remote-sensing imagery.",
       "isFork": false,
       "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "iconifyClass": "logos-jupyter"
+        },
+        {
+          "name": "Python",
+          "iconifyClass": "logos-python"
+        }
+      ]
+    },
+    {
+      "id": "R_kgDOVAssbg",
+      "name": "DefectLoupe-Smart-AI-inspection-Reports",
+      "createdAt": "2026-10-08T08:51:00Z",
+      "url": "https://github.com/UmerMujahid/DefectLoupe-Smart-AI-inspection-Reports-with-Effortless-Speed",
+      "description": "Full-stack AI-powered property inspection & reporting microservices platform featuring custom templates, area management, CSV exports, and automated defect reports.",
+      "isFork": true,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "iconifyClass": "logos-typescript-icon"
+        },
+        {
+          "name": "Python",
+          "iconifyClass": "logos-python"
+        },
+        {
+          "name": "JavaScript",
+          "iconifyClass": "logos-javascript"
+        },
+        {
+          "name": "Dockerfile",
+          "iconifyClass": "simple-icons:docker"
+        }
+      ]
+    },
+    {
+      "id": "R_kgDOT-WUtA",
+      "name": "FoodLoop",
+      "createdAt": "2026-08-20T08:08:22Z",
+      "url": "https://github.com/UmerMujahid/FoodLoop",
+      "description": "2nd Runner-Up at LoopLearn Hackathon'26: Smart food rescue platform powered by Groq LLM Inference, RAG food safety compliance, Agentic AI matching, and containerized microservices.",
+      "isFork": false,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "iconifyClass": "logos-typescript-icon"
+        },
+        {
+          "name": "Python",
+          "iconifyClass": "logos-python"
+        },
+        {
+          "name": "JavaScript",
+          "iconifyClass": "logos-javascript"
+        },
+        {
+          "name": "Dockerfile",
+          "iconifyClass": "simple-icons:docker"
+        }
+      ]
+    },
+    {
+      "id": "R_kgDOTj-9Tg",
+      "name": "AI-Fashion-Sales-Assistant",
+      "createdAt": "2026-07-26T12:53:53Z",
+      "url": "https://github.com/UmerMujahid/AI-Fashion-Sales-Assistant",
+      "description": "A production-ready AI-powered sales assistant for clothing brands — handles Instagram DMs, WhatsApp messages, product recommendations, and order management.",
+      "isFork": false,
+      "languages": [
+        {
+          "name": "Python",
+          "iconifyClass": "logos-python"
+        },
+        {
+          "name": "JavaScript",
+          "iconifyClass": "logos-javascript"
+        },
+        {
+          "name": "HTML",
+          "iconifyClass": "logos-html-5"
+        },
+        {
+          "name": "CSS",
+          "iconifyClass": "logos-css-3"
+        }
+      ]
+    },
+    {
+      "id": "R_kgDOTV_AkA",
+      "name": "Navigator-AI-Automated-Job-and-Internships-Search",
+      "createdAt": "2026-07-12T08:44:18Z",
+      "url": "https://github.com/UmerMujahid/Navigator-AI-Automated-Job-and-Internships-Search",
+      "description": "An intelligent Multi-Agent Career Intelligence System automating resume parsing, live job discovery, AI fit scoring, resume tailoring, and cover letter generation.",
+      "isFork": false,
+      "languages": [
+        {
+          "name": "Python",
+          "iconifyClass": "logos-python"
+        },
+        {
+          "name": "TypeScript",
+          "iconifyClass": "logos-typescript-icon"
+        },
+        {
+          "name": "JavaScript",
+          "iconifyClass": "logos-javascript"
+        }
+      ]
+    },
+    {
+      "id": "R_kgDOSdidfQ",
+      "name": "NSC-Lung-Cancer-Classification",
+      "createdAt": "2026-05-14T15:39:47Z",
+      "url": "https://github.com/UmerMujahid/NSC-Lung-Cancer-Classification",
+      "description": "Deep learning pipeline training 2D CNN and Bi-LSTM models from scratch and fine-tuning MobileNetV2 with 5-fold cross-validation for non-small cell lung cancer classification.",
+      "isFork": false,
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "iconifyClass": "logos-jupyter"
+        },
         {
           "name": "Python",
           "iconifyClass": "logos-python"
@@ -19,7 +141,7 @@
       "name": "Blood-Trace",
       "createdAt": "2026-05-06T08:15:17Z",
       "url": "https://github.com/UmerMujahid/Blood-Trace",
-      "description": "This is a specialized health-tech platform / service typically used for blood donation through a visual map-based interface enabling live location, real time data updates and simplified UI.",
+      "description": "A specialized health-tech platform for blood donation featuring a real-time map-based donor locator, live updates, and accessible UI.",
       "isFork": true,
       "languages": [
         {
@@ -37,16 +159,16 @@
       ]
     },
     {
-      "id": "R_kgDOSdidfQ",
-      "name": "AI-Models-Semester-Project",
-      "createdAt": "2026-05-14T15:39:47Z",
-      "url": "https://github.com/UmerMujahid/AI-Models-Semester-Project",
-      "description": "6th Semester Project involving training CNN 2D, Bi-LSTM models form scratch and Fine-Tuning MobileNetV2 model for classification and regression purposes.",
+      "id": "R_kgDOQlhuYg",
+      "name": "NLP-Project-Clinical-Inheritance-Patterns",
+      "createdAt": "2025-12-09T14:06:39Z",
+      "url": "https://github.com/UmerMujahid/NLP-Project-Clinical-Inheritance-Patterns",
+      "description": "An NLP framework for extracting family medical history and inferring hereditary disease risk from unstructured clinical text using BioBERT (97.6% accuracy), Deep Learning, and ML.",
       "isFork": false,
       "languages": [
         {
-          "name": "Jupyter Notebook",
-          "iconifyClass": "logos-jupyter"
+          "name": "Python",
+          "iconifyClass": "logos-python"
         }
       ]
     },
@@ -55,7 +177,7 @@
       "name": "HireX-AI-Recruitment-System",
       "createdAt": "2025-12-05T20:00:07Z",
       "url": "https://github.com/UmerMujahid/HireX-AI-Recruitment-System",
-      "description": "HIREX is an advanced recruitment management solution enabled with automated parsing and intelligent candidate matching.",
+      "description": "HIREX is an advanced recruitment management solution enabled with automated resume parsing, intelligent candidate matching, and role-based dashboards.",
       "isFork": false,
       "languages": [
         {
@@ -69,50 +191,6 @@
         {
           "name": "CSS",
           "iconifyClass": "logos-css-3"
-        }
-      ]
-    },
-    {
-      "id": "R_kgDOSG6YDg",
-      "name": "Email-Analyzer",
-      "createdAt": "2026-04-19T16:11:41Z",
-      "url": "https://github.com/UmerMujahid/Email-Analyzer",
-      "description": "An intelligent tool that securely scans your inbox to automatically identify, rank, and summarize valuable opportunities like job offers and sponsorships.",
-      "isFork": false,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "iconifyClass": "logos-javascript"
-        },
-        {
-          "name": "HTML",
-          "iconifyClass": "logos-html-5"
-        },
-        {
-          "name": "CSS",
-          "iconifyClass": "logos-css-3"
-        }
-      ]
-    },
-    {
-      "id": "R_kgDOSVp8tg",
-      "name": "Shopping-Mall-Managment-System",
-      "createdAt": "2026-05-06T07:54:41Z",
-      "url": "https://github.com/UmerMujahid/Shopping-Mall-Managment-System",
-      "description": "Shopping mall owners can manage finances, employees, and shops, subscriptions through this management system.",
-      "isFork": true,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "iconifyClass": "logos-javascript"
-        },
-        {
-          "name": "CSS",
-          "iconifyClass": "logos-css-3"
-        },
-        {
-          "name": "HTML",
-          "iconifyClass": "logos-html-5"
         }
       ]
     }

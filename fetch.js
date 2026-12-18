@@ -75,7 +75,7 @@ const query = `
           }
         }
       }
-      pullRequests(last: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
+      pullRequests(first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
         totalCount
         nodes {
           id
@@ -103,7 +103,7 @@ const query = `
           }
         }
       }
-      issues(last: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
+      issues(first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
         totalCount
         nodes {
           id

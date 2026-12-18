@@ -2,7 +2,7 @@
 
 // Website related settings
 const settings = {
-  isSplash: false, // Splash screen disabled as requested
+  isSplash: true, // Enable handwritten signature splash screen
 };
 
 //SEO Related settings
@@ -21,11 +21,11 @@ const seo = {
 //Home Page
 const greeting = {
   title: "Umer Mujahid",
-  logo_name: "UmerMujahid",
-  nickname: "Full Stack Developer & ML Engineer",
+  logo_name: "Umer Mujahid",
+  nickname: "AI/ML & Full Stack Engineer",
   subTitle:
-    "Full Stack Developer & ML Engineer | Building intelligent products using Full stack development, ml models, llm, deployment etc. CS undergraduate at FAST-NUCES with passion for creating impactful products.",
-  resumeLink: "/AI_Resume_2.pdf",
+    "Computer Science undergraduate at FAST-NUCES building multi-agent LLM workflows, BioBERT clinical NLP pipelines, and full-stack web applications.",
+  resumeLink: "/AI_Resume_3.pdf",
   portfolio_repository: "https://github.com/UmerMujahid",
   githubProfile: "https://github.com/UmerMujahid",
   profileImage: "compressed.jpeg",
@@ -78,9 +78,9 @@ const skills = {
       title: "AI & Machine Learning",
       fileName: "DataScienceImg",
       skills: [
-        "⚡ Building NLP pipelines with BioBERT for medical text classification achieving 97.6% accuracy",
-        "⚡ Developing deep learning models for Computer Vision using TensorFlow and PyTorch with transfer learning",
-        "⚡ Integrating AI agents with LLMs (Google Gemini, Claude) for intelligent automation and data analysis",
+        "Designing multi-agent workflows, RAG pipelines, and LLM orchestration using LangChain, LangGraph, Google ADK, and MCP",
+        "Training NLP and computer vision models (BioBERT achieving 97.6% accuracy, CNNs, federated segmentation) with PyTorch and TensorFlow",
+        "Connecting LLMs (Gemini, Claude, Groq) to FastAPI services, external tools, and structured knowledge bases",
       ],
       softwareSkills: [
         {
@@ -95,18 +95,14 @@ const skills = {
           skillName: "TensorFlow",
           fontAwesomeClassname: "logos-tensorflow",
           style: {
-            backgroundColor: "rgba(255, 255, 255, 0.85)",
-            padding: "4px",
-            borderRadius: "8px",
+            backgroundColor: "transparent",
           },
         },
         {
           skillName: "PyTorch",
-          fontAwesomeClassname: "logos-pytorch",
+          fontAwesomeClassname: "simple-icons:pytorch",
           style: {
-            backgroundColor: "rgba(255, 255, 255, 0.85)",
-            padding: "4px",
-            borderRadius: "8px",
+            color: "#EE4C2C",
           },
         },
         {
@@ -120,7 +116,6 @@ const skills = {
           skillName: "Keras",
           fontAwesomeClassname: "simple-icons:keras",
           style: {
-            backgroundColor: "white",
             color: "#D00000",
           },
         },
@@ -134,9 +129,9 @@ const skills = {
       title: "Full Stack Development",
       fileName: "FullStackImg",
       skills: [
-        "⚡ Building responsive, modern web applications using React.js with Redux Toolkit for state management",
-        "⚡ Developing scalable backend APIs with Node.js, Express.js and MongoDB for production-grade systems",
-        "⚡ Implementing real-time features with REST APIs, authentication, and multi-role access control",
+        "Building responsive web interfaces with React, TypeScript, and Redux Toolkit",
+        "Developing backend REST APIs and microservices using FastAPI, Node.js, Express, MongoDB, and PostgreSQL",
+        "Containerizing and deploying full-stack systems with Docker, role-based access control, and real-time updates",
       ],
       softwareSkills: [
         {
@@ -148,7 +143,7 @@ const skills = {
         },
         {
           skillName: "Node.js",
-          fontAwesomeClassname: "devicon-plain:nodejs-wordmark",
+          fontAwesomeClassname: "simple-icons:nodedotjs",
           style: {
             color: "#339933",
           },
@@ -157,8 +152,7 @@ const skills = {
           skillName: "Express.js",
           fontAwesomeClassname: "simple-icons:express",
           style: {
-            color: "#000000",
-            backgroundColor: "white",
+            color: "#ededed",
           },
         },
         {
@@ -172,8 +166,7 @@ const skills = {
           skillName: "JavaScript",
           fontAwesomeClassname: "simple-icons:javascript",
           style: {
-            backgroundColor: "#000000",
-            color: "#F7DF1E",
+            color: "#f7df1e",
           },
         },
         {
@@ -203,9 +196,9 @@ const skills = {
       title: "Databases & Tools",
       fileName: "CloudInfraImg",
       skills: [
-        "⚡ Working with both NoSQL (MongoDB) and SQL databases (MySQL, SQL Server) for various use cases",
-        "⚡ Version control with Git/GitHub, API testing with Postman, and development tools optimization",
-        "⚡ Setting up CI/CD pipelines and deployment workflows for production applications",
+        "Modeling relational and document schemas across MongoDB, PostgreSQL, MySQL, and SQL Server",
+        "Managing version control, code reviews, and API verification with Git, GitHub, and Postman",
+        "Packaging services and deployment workflows with Docker and Vercel",
       ],
       softwareSkills: [
         {
@@ -240,7 +233,7 @@ const skills = {
           skillName: "GitHub",
           fontAwesomeClassname: "simple-icons:github",
           style: {
-            color: "#FFFFFF",
+            color: "#ededed",
           },
         },
         {
@@ -270,9 +263,9 @@ const skills = {
       title: "UI / UX Design",
       fileName: "DesignImg",
       skills: [
-        "⚡ Designing highly attractive user interface for mobile and web applications",
-        "⚡ Customizing logo designs and building logos from scratch",
-        "⚡ Creating the flow of application functionalities to optimize user experience",
+        "Structuring clear layouts and user flows for web applications and dashboards",
+        "Prototyping interactive components and visual systems in Figma",
+        "Focusing on readability, keyboard accessibility, and responsive behavior across screen sizes",
       ],
       softwareSkills: [
         {
@@ -340,9 +333,9 @@ const degrees = {
       alt_name: "FAST-NUCES",
       duration: "08/2023 - 07/2027",
       descriptions: [
-        "⚡ Pursuing BS Computer Science with a strong focus on AI, Machine Learning, and Full Stack Development",
-        "⚡ CGPA: 3.62/4.00 - Consistently achieving Dean's List of Honour (4x recipient)",
-        "⚡ Coursework includes Data Structures, Algorithms, Databases, AI, NLP, Web Development, and Cloud Computing",
+        "BS Computer Science with focus on AI, Machine Learning, and Full Stack Engineering",
+        "CGPA 3.65 / 4.00 — 5x Dean's List of Honours recipient",
+        "Core coursework in Data Structures, Algorithms, Databases, AI, NLP, Web Development, and Parallel Computing",
       ],
       website_link: "https://lhr.nu.edu.pk/",
     },
@@ -353,9 +346,9 @@ const degrees = {
       alt_name: "Government College Lahore",
       duration: "11/2021 - 08/2023",
       descriptions: [
-        "⚡ Completed Higher Secondary School Certificate (Pre-Engineering) with excellent grades",
-        "⚡ Achieved 90.00% in HSSC examinations",
-        "⚡ Merit-based scholarship recipient from Punjab Government for outstanding academic performance",
+        "Completed Higher Secondary School Certificate (Pre-Engineering)",
+        "Achieved 90.00% overall marks in HSSC examinations",
+        "Merit-based scholarship recipient from the Punjab Government for academic standing",
       ],
       website_link: "https://gcu.edu.pk/",
     },
@@ -365,52 +358,86 @@ const degrees = {
 const certifications = {
   certifications: [
     {
-      title: "Intro to Neural Networks",
-      subtitle: "- Advanced AI Course",
-      logo_path: "neural_network_logo.png",
-      certificate_link: "https://github.com/UmerMujahid",
-      alt_name: "Neural Networks",
-      color_code: "#8C151599",
+      title: "LoopLearn Hackathon'26 — 2nd Runner-Up",
+      subtitle: "LoopLab · FoodLoop Platform",
+      logo_path: "looplab_logo.jpg",
+      fullBleed: true,
+      certificate_link: "https://github.com/UmerMujahid/FoodLoop",
+      alt_name: "LoopLab Hackathon",
+      color_code: "#efe9df",
     },
     {
-      title: "Full React Course",
-      subtitle: "- React.js Mastery",
-      logo_path: "react_logo.png",
-      certificate_link: "https://github.com/UmerMujahid",
-      alt_name: "React",
-      color_code: "#61DAFB99",
+      title: "AI For Everyone",
+      subtitle: "DeepLearning.AI · Coursera",
+      logo_path: "deeplearning_ai_logo.png",
+      certificate_link: "https://coursera.org/verify/HITZS6COLU2E",
+      alt_name: "DeepLearning.AI",
+      color_code: "#efe9df",
+    },
+    {
+      title: "Agent Skills with Anthropic",
+      subtitle: "DeepLearning.AI",
+      logo_path: "deeplearning_ai_logo.png",
+      certificate_link: "https://github.com/UmerMujahid/Custom-Agent-Skills",
+      alt_name: "DeepLearning.AI",
+      color_code: "#efe9df",
+    },
+    {
+      title: "How to Write a Research Paper",
+      subtitle: "Coursera · HEC Pakistan",
+      logo_path: "hec_logo.png",
+      certificate_link: "https://coursera.org/verify/AXHX9GVI796K",
+      alt_name: "Higher Education Commission Pakistan",
+      color_code: "#efe9df",
+    },
+    {
+      title: "Technoverse 5.0 — Machine Learning",
+      subtitle: "ACM CUI Lahore · COMSATS",
+      logo_path: "technoverse_logo.png",
+      fullBleed: true,
+      certificate_link: "https://github.com/UmerMujahid/ML-Comp",
+      alt_name: "Technoverse 5.0 — ACM CUI Lahore",
+      color_code: "#050c21",
     },
     {
       title: "AI Agent Development Workshops",
-      subtitle: "- Google ADK & LLM Integration",
+      subtitle: "Google ADK · LLM Integration",
       logo_path: "google_logo.png",
       certificate_link: "https://github.com/UmerMujahid",
       alt_name: "Google",
-      color_code: "#4285F499",
+      color_code: "#efe9df",
     },
     {
-      title: "Web Development Course",
-      subtitle: "- Full Stack MERN",
-      logo_path: "mern_logo.png",
+      title: "Intro to Neural Networks",
+      subtitle: "Deep Learning Coursework",
+      logo_path: "neural_network_logo.png",
       certificate_link: "https://github.com/UmerMujahid",
-      alt_name: "Web Development",
-      color_code: "#F7DF1E99",
+      alt_name: "Neural Networks",
+      color_code: "#efe9df",
     },
     {
-      title: "React Basics",
-      subtitle: "- Frontend Fundamentals",
+      title: "Full React Course",
+      subtitle: "React.js Frontend Engineering",
       logo_path: "react_logo.png",
       certificate_link: "https://github.com/UmerMujahid",
       alt_name: "React",
-      color_code: "#61DAFB99",
+      color_code: "#efe9df",
+    },
+    {
+      title: "Web Development Course",
+      subtitle: "Full Stack MERN",
+      logo_path: "mern_logo.png",
+      certificate_link: "https://github.com/UmerMujahid",
+      alt_name: "Web Development",
+      color_code: "#efe9df",
     },
     {
       title: "Node Backend Course",
-      subtitle: "- Backend Development",
+      subtitle: "Server-side Node.js & APIs",
       logo_path: "node_logo.png",
       certificate_link: "https://github.com/UmerMujahid",
       alt_name: "Node.js",
-      color_code: "#33993399",
+      color_code: "#efe9df",
     },
   ],
 };
@@ -420,7 +447,7 @@ const experience = {
   title: "Experience",
   subtitle: "Work, Internship and Volunteership",
   description:
-    "Currently pursuing my passion for Full Stack Development and AI/ML. I have interned at ECOM Wizz working on web operations and doing research with my professor. As a volunteer, I actively contribute to community development programs, organizing workshops on leadership and technical skills.",
+    "AI/ML Engineer and Full Stack Developer with hands-on internship experience across Logitrix Solutions, FAST School of Computing (FSC), DecodeLabs, and ECOM Wizz. I build production-ready multi-agentic AI systems, RAG pipelines, and full-stack platforms, while actively contributing to student communities and open-source projects.",
   header_image_path: "experience.svg",
   sections: [
     {
@@ -428,26 +455,26 @@ const experience = {
       work: true,
       experiences: [
         {
-          title: "Full Stack Development Projects",
-          company: "Personal & Academic Projects",
-          company_url: "https://github.com/UmerMujahid",
-          logo_path: "mern1.png",
-          duration: "2023 - Present",
-          location: "Lahore, Pakistan",
-          description:
-            "Building production-grade web applications and AI-integrated systems using Full stack development, ml models, llm, deployment etc. Implemented real-time blood donor locator, AI recruitment platform, and shopping mall management system. Each project showcases full-stack development capabilities with focus on scalability and user experience.",
-          color: "#00A8E8",
-        },
-        {
           title: "AI & ML Research & Development",
-          company: "Academic & Research Projects",
+          company: "FYP, Hackathons & Research Projects",
           company_url: "https://github.com/UmerMujahid",
           logo_path: "ai.png",
           duration: "2024 - Present",
           location: "Lahore, Pakistan",
           description:
-            "Conducting research and building AI models including NLP clinical inheritance patterns, lung cancer classification, and location intelligence agents. Working with modern AI frameworks and deploying models for real-world applications.",
+            "Research and model engineering across SemiFedFlood federated flood-area segmentation, NLP clinical inheritance extraction (BioBERT 97.6% accuracy), non-small cell lung cancer classification, and location intelligence ADK agents.",
           color: "#9D4EDD",
+        },
+        {
+          title: "Full Stack AI & Web Engineering",
+          company: "Production & Collaborative Projects",
+          company_url: "https://github.com/UmerMujahid",
+          logo_path: "mern1.png",
+          duration: "2023 - Present",
+          location: "Lahore, Pakistan",
+          description:
+            "Building production-grade AI-integrated full-stack platforms using React, TypeScript, FastAPI, Node.js, MongoDB, and Docker. Shipped DefectLoupe AI inspection reporting, FoodLoop (2nd Runner-Up at LoopLearn Hackathon'26), AI Fashion Sales Assistant (Instagram/WhatsApp DM automation), Multi-Agent Internship Navigator, Blood-Trace, and HireX.",
+          color: "#00A8E8",
         },
       ],
     },
@@ -455,15 +482,26 @@ const experience = {
       title: "Internships",
       experiences: [
         {
-          title: "Intern - Web Development & SEO",
-          company: "ECOM Wizz",
-          company_url: "https://github.com/UmerMujahid",
-          logo_path: "ecom.png",
-          duration: "June 2024 - July 2024",
+          title: "Intern - AI / Machine Learning",
+          company: "Logitrix Solutions",
+          company_url: "",
+          logo_path: "logitrix.png",
+          duration: "3rd August 2026 - 7th November 2026",
+          location: "AI/ML Internship",
+          description:
+            "Successfully completed an intensive AI/ML internship at Logitrix Solutions, developing and integrating machine learning and generative AI workflows into real-world applications. Contributed to end-to-end model pipelines, automation solutions, and collaborative engineering deliverables.",
+          color: "#FFB000",
+        },
+        {
+          title: "GenAI Engineer Intern (Summer Internship Program)",
+          company: "FAST School of Computing (FSC), NUCES Lahore",
+          company_url: "https://lhr.nu.edu.pk/",
+          logo_path: "fast_nuces.png",
+          duration: "1st July 2026 - 31st August 2026",
           location: "Lahore, Pakistan",
           description:
-            "Developed and managed website operations while implementing SEO best practices to optimize online presence. Worked on performance optimization and search engine visibility improvements.",
-          color: "#4285F4",
+            "Selected for the Summer 2026 FSC Internship Program under the Department of Artificial Intelligence & Data Science (supervised by Ms. Sarah Abid Khan). Built full-stack AI-powered applications using RAG, Multi-Agentic AI architectures, LangChain/LangGraph, FastAPI, React, and MongoDB, including the Multi-Agent AI Internship Navigator.",
+          color: "#00F0FF",
         },
         {
           title: "Intern - Artificial Intelligence",
@@ -475,6 +513,17 @@ const experience = {
           description:
             "Collaborated on building various AI-driven solutions, including intelligent chatbots, personalized recommendation systems, and robust classification models. Leveraged modern machine learning frameworks to train and deploy these data-centric models effectively.",
           color: "#F4B400",
+        },
+        {
+          title: "Intern - Web Development & SEO",
+          company: "ECOM Wizz",
+          company_url: "https://github.com/UmerMujahid",
+          logo_path: "ecom.png",
+          duration: "June 2024 - July 2024",
+          location: "Lahore, Pakistan",
+          description:
+            "Developed and managed website operations while implementing SEO best practices to optimize online presence. Worked on performance optimization and search engine visibility improvements.",
+          color: "#4285F4",
         },
       ],
     },
@@ -501,7 +550,7 @@ const experience = {
 const projectsHeader = {
   title: "Projects",
   description:
-    "My projects makes use of vast variety of latest technology tools. My best experience is to create Data Science projects and deploy them to web applications using cloud infrastructure.",
+    "Public repositories across machine learning, multi-agent systems, clinical NLP, and full-stack web engineering.",
   avatar_image_path: "projects_image.svg",
 };
 
@@ -547,10 +596,10 @@ const openSource = {
 // Contact Page
 const contactPageData = {
   contactSection: {
-    title: "Contact Me",
+    title: "Contact",
     profile_image_path: "myimage.png",
     description:
-      "I'm passionate about building intelligent, scalable applications. Feel free to reach out via email or connect with me on LinkedIn. I'm open to collaborations, freelance opportunities, and discussing interesting projects!",
+      "Open to AI/ML engineering internships, full-stack collaborations, and technical research projects. Reach out directly by email or LinkedIn.",
   },
   blogSection: {
     title: "Projects & Work",

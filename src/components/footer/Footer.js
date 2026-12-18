@@ -1,26 +1,27 @@
 import React from "react";
 import "./Footer.css";
+import { greeting, contactInfo } from "../../portfolio.js";
 
-import { greeting } from "../../portfolio.js";
-/* eslint-disable jsx-a11y/accessible-emoji */
-
-export default function Footer(props) {
+export default function Footer() {
   return (
-    <div className="footer-div">
-      <div className="footer-content">
-        <p
-          className="footer-text-left"
-          style={{ color: props.theme.secondaryText }}
-        >
-          © {new Date().getFullYear()} All Rights Reserved.
-        </p>
-        <p
-          className="footer-text-right"
-          style={{ color: props.theme.secondaryText }}
-        >
-          {greeting.title}
+    <footer className="ember-footer">
+      <div className="wrap ember-footer-bottom">
+        <div className="ember-footer-brand">
+          <span className="pill-brand-badge" aria-hidden="true">
+            UM
+          </span>
+          <div>
+            <p className="ember-footer-name">{greeting.title}</p>
+            <p className="ember-footer-sub">
+              {contactInfo.email_address} · Lahore, Pakistan
+            </p>
+          </div>
+        </div>
+
+        <p className="ember-footer-copy tabular">
+          © {new Date().getFullYear()} {greeting.title}
         </p>
       </div>
-    </div>
+    </footer>
   );
 }

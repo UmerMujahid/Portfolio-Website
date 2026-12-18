@@ -8,21 +8,20 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   body {
-    background: ${({ theme }) => theme.body || "#0d0e12"};
-    color: ${({ theme }) => theme.text || "#e8eaf2"};
-    font-family: 'Inter', 'Google Sans Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    transition: background 0.25s linear, color 0.25s linear;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
     min-height: 100vh;
   }
 
-  /* Neon amber link color for the app */
   a {
-    color: ${({ theme }) => theme.imageHighlight || "#ffb000"};
+    color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
   }
 
-  a:hover {
-    color: ${({ theme }) => theme.jacketColor || "#00f0ff"};
+  :focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 `;

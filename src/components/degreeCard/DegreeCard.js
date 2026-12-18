@@ -1,77 +1,66 @@
-import React, { Component } from "react";
+import React from "react";
 import "./DegreeCard.css";
 
-class DegreeCard extends Component {
-  render() {
-    const degree = this.props.degree;
-    const theme = this.props.theme;
-    return (
-      <div className="degree-card">
-        {degree.logo_path && (
-          <div className="card-img">
-            <img
-              style={{
-                maxWidth: "100%",
-                maxHeight: "100%",
-                transform: "scale(0.9)",
-              }}
-              src={require(`../../assets/images/${degree.logo_path}`)}
-              alt={degree.alt_name}
-            />
+export default function DegreeCard({ degree, index = 0 }) {
+  return (
+    <article
+      className="degree-card stagger-item"
+      style={{ "--stagger-i": Math.min(index, 6) }}
+    >
+      {degree.logo_path && (
+        <div className="degree-logo-box">
+          <img
+            src={require(`../../assets/images/${degree.logo_path}`)}
+            alt={degree.alt_name}
+            className="degree-logo-img"
+          />
+        </div>
+      )}
+
+      <div className="degree-content">
+        <div className="degree-top">
+          <div>
+            <h3 className="degree-title">{degree.title}</h3>
+            <p className="degree-subtitle">{degree.subtitle}</p>
+          </div>
+          <span className="degree-duration tabular">{degree.duration}</span>
+        </div>
+
+        <ul className="degree-bullets">
+          {degree.descriptions.map((sentence, idx) => (
+            <li key={idx} className="degree-bullet">
+              {sentence}
+            </li>
+          ))}
+        </ul>
+
+        {degree.website_link && (
+          <div className="degree-actions">
+            <a
+              href={degree.website_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="degree-link"
+            >
+              <span>Institution website</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
           </div>
         )}
-
-        <div
-          className="card-body"
-          style={{ width: degree.logo_path ? "90%" : "100%" }}
-        >
-          <div
-            className="body-header"
-            style={{ backgroundColor: theme.headerColor }}
-          >
-            <div className="body-header-title">
-              <h2 className="card-title" style={{ color: theme.text }}>
-                {degree.title}
-              </h2>
-              <h3 className="card-subtitle" style={{ color: theme.text }}>
-                {degree.subtitle}
-              </h3>
-            </div>
-            <div className="body-header-duration">
-              <h3 className="duration" style={{ color: theme.text }}>
-                {degree.duration}
-              </h3>
-            </div>
-          </div>
-          <div className="body-content">
-            {degree.descriptions.map((sentence) => {
-              return (
-                <p className="content-list" style={{ color: theme.text }}>
-                  {sentence}
-                </p>
-              );
-            })}
-            {degree.website_link && (
-              <a
-                href={degree.website_link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div
-                  className="visit-btn"
-                  style={{ backgroundColor: theme.headerColor }}
-                >
-                  <p className="btn" style={{ color: theme.text }}>
-                    Visit Website
-                  </p>
-                </div>
-              </a>
-            )}
-          </div>
-        </div>
       </div>
-    );
-  }
+    </article>
+  );
 }
-
-export default DegreeCard;

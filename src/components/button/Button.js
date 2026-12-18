@@ -1,35 +1,36 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Button.css";
 
-const onMouseEnter = (event, color, bgColor) => {
-  const el = event.target;
-  el.style.color = color;
-  el.style.backgroundColor = bgColor;
-};
+export default function Button({
+  text,
+  className = "",
+  href = "#",
+  newTab = false,
+  variant = "primary",
+  icon = null,
+}) {
+  const isInternal = href && href.startsWith("/") && !href.endsWith(".pdf");
+  const btnClass = `ui-btn ui-btn-${variant}`;
 
-const onMouseOut = (event, color, bgColor) => {
-  const el = event.target;
-  el.style.color = color;
-  el.style.backgroundColor = bgColor;
-};
-
-export default function Button({ text, className, href, newTab, theme }) {
   return (
     <div className={className}>
-      <a
-        className="main-button"
-        href={href}
-        target={newTab && "_blank"}
-        style={{
-          color: theme.body,
-          backgroundColor: theme.text,
-          border: `solid 1px ${theme.text}`,
-        }}
-        onMouseEnter={(event) => onMouseEnter(event, theme.text, theme.body)}
-        onMouseOut={(event) => onMouseOut(event, theme.body, theme.text)}
-      >
-        {text}
-      </a>
+      {isInternal ? (
+        <Link className={btnClass} to={href}>
+          <span>{text}</span>
+          {icon && <span className="ui-btn-icon">{icon}</span>}
+        </Link>
+      ) : (
+        <a
+          className={btnClass}
+          href={href}
+          target={newTab ? "_blank" : undefined}
+          rel={newTab ? "noopener noreferrer" : undefined}
+        >
+          <span>{text}</span>
+          {icon && <span className="ui-btn-icon">{icon}</span>}
+        </a>
+      )}
     </div>
   );
 }

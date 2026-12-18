@@ -1,26 +1,22 @@
-import React, { Component } from "react";
+import React from "react";
 import "./Educations.css";
 import DegreeCard from "../../components/degreeCard/DegreeCard.js";
 import { degrees } from "../../portfolio";
 
-class Educations extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="main" id="educations">
-        <div className="educations-header-div">
-          <h1 className="educations-header" style={{ color: theme.text }}>
-            Degrees
-          </h1>
-        </div>
-        <div className="educations-body-div">
-          {degrees.degrees.map((degree) => {
-            return <DegreeCard degree={degree} theme={theme} />;
-          })}
-        </div>
+export default function Educations() {
+  return (
+    <section className="edu-section" id="educations">
+      <div className="edu-section-header">
+        <h2 className="edu-section-title">Degrees</h2>
+        <span className="edu-section-count tabular">
+          {degrees.degrees.length} programs
+        </span>
       </div>
-    );
-  }
+      <div className="edu-list">
+        {degrees.degrees.map((degree, idx) => (
+          <DegreeCard key={degree.title} degree={degree} index={idx} />
+        ))}
+      </div>
+    </section>
+  );
 }
-
-export default Educations;

@@ -1,57 +1,46 @@
-import React, { Component } from "react";
+import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import EmberHero from "../../components/emberHero/EmberHero";
 import TopButton from "../../components/topButton/TopButton";
 import Educations from "../../containers/education/Educations";
 import Certifications from "../../containers/certifications/Certifications";
 import CompetitiveSites from "../../components/competitiveSites/CompetitiveSites";
-import EducationImg from "./EducationImg";
-import { competitiveSites } from "../../portfolio";
-import { certifications } from "../../portfolio";
+import { competitiveSites, certifications } from "../../portfolio";
 import ArrowNavigation from "../../components/arrowNavigation/ArrowNavigation";
 import "./EducationComponent.css";
 
-class Education extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="education-main">
-        <Header theme={this.props.theme} />
-        <div className="basic-education">
-          <div className="heading-div">
-            <div className="heading-img-div">
-              {/* <img
-									src={require("../../assets/images/education.svg")}
-									alt=""
-								/> */}
-              <EducationImg theme={theme} />
-            </div>
-            <div className="heading-text-div">
-              <h1 className="heading-text" style={{ color: theme.text }}>
-                Education
-              </h1>
-              <h3 className="heading-sub-text" style={{ color: theme.text }}>
-                Basic Qualification and Certifcations
-              </h3>
-              <CompetitiveSites logos={competitiveSites.competitiveSites} />
-            </div>
-          </div>
+export default function Education(props) {
+  return (
+    <div className="page-shell">
+      <Header theme={props.theme} />
+      <main id="main-content" className="page-main">
+        <EmberHero
+          word="EDUCATION"
+          eyebrow="Academic record & verified credentials"
+          title="Degrees &"
+          highlight="Credentials"
+          description="BS Computer Science at FAST-NUCES Lahore (CGPA 3.65 · 5x Dean’s List) alongside hackathon awards and verified AI/ML certifications."
+        >
+          <CompetitiveSites logos={competitiveSites.competitiveSites} />
+        </EmberHero>
 
-          <Educations theme={this.props.theme} />
-          {certifications.certifications.length > 0 ? (
-            <Certifications theme={this.props.theme} />
-          ) : null}
+        <div className="ember-section wrap">
+          <Educations theme={props.theme} />
+          {certifications.certifications.length > 0 && (
+            <Certifications theme={props.theme} />
+          )}
         </div>
-        <ArrowNavigation
-          theme={theme}
-          nextPage="/experience"
-          nextText="Experience"
-        />
-        <Footer theme={this.props.theme} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
+      </main>
+      <ArrowNavigation
+        theme={props.theme}
+        prevPage="/home"
+        prevText="Home"
+        nextPage="/experience"
+        nextText="Experience"
+      />
+      <Footer theme={props.theme} />
+      <TopButton theme={props.theme} />
+    </div>
+  );
 }
-
-export default Education;

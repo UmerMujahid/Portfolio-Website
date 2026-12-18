@@ -1,146 +1,97 @@
-import React, { Component } from "react";
+import React from "react";
 import "./PullRequestCard.css";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
-class PullRequestCard extends Component {
-  render() {
-    const pullRequest = this.props.pullRequest;
-    var iconPR;
-    var bgColor;
-    if (pullRequest["state"] === "OPEN") {
-      iconPR = {
-        iconifyClass: "octicon:git-pull-request",
-        style: { color: "#00f0ff" } /* Cyber Cyan */,
-      };
-      bgColor = "rgba(0, 240, 255, 0.08)";
-    } else if (pullRequest["state"] === "MERGED") {
-      iconPR = {
-        iconifyClass: "octicon:git-merge",
-        style: { color: "#ffb000" } /* Cyber Amber */,
-      };
-      bgColor = "rgba(255, 176, 0, 0.08)";
-    } else {
-      iconPR = {
-        iconifyClass: "octicon:git-pull-request",
-        style: { color: "#f55f44" } /* Cyber Red */,
-      };
-      bgColor = "rgba(245, 95, 68, 0.08)";
-    }
+const formatDate = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+};
 
-    var subtitleString =
-      "#" +
-      pullRequest["number"] +
-      " opened on " +
-      pullRequest["createdAt"].split("T")[0];
-    var mergedBy;
-    if (pullRequest["mergedBy"] !== null) {
-      const name = pullRequest["mergedBy"]["login"];
-      mergedBy = (
-        <OverlayTrigger
-          key={name}
-          placement={"top"}
-          style={{ marginBottom: "5px" }}
-          overlay={
-            <Tooltip id={`tooltip-top`}>
-              <strong>{`Merged by ${name}`}</strong>
-            </Tooltip>
-          }
+export default function PullRequestCard({ pullRequest }) {
+  const state = (pullRequest.state || "MERGED").toLowerCase();
+  const repoFull = `${pullRequest.baseRepository.owner.login}/${pullRequest.baseRepository.name}`;
+
+  return (
+    <article className="pr-item">
+      <div className="pr-item-main">
+        <span
+          className={`pr-state-icon is-${state}`}
+          title={pullRequest.state}
+          aria-label={pullRequest.state}
         >
-          <a
-            href={pullRequest["mergedBy"]["url"]}
-            target="_blank"
-            rel="noopener noreferrer"
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <img
-              className="merge-by-img"
-              src={pullRequest["mergedBy"]["avatarUrl"]}
-              alt=""
-            />
-          </a>
-        </OverlayTrigger>
-      );
-    } else {
-      mergedBy = <noscript></noscript>;
-    }
+            <circle cx="18" cy="18" r="3" />
+            <circle cx="6" cy="6" r="3" />
+            <path d="M6 21V9a9 9 0 0 0 9 9" />
+          </svg>
+        </span>
 
-    return (
-      <div
-        className="pull-request-card"
-        style={{
-          backgroundColor: bgColor,
-          border: `1px solid ${iconPR.style.color}`,
-        }}
-      >
-        <div className="pr-top">
-          <div className="pr-header">
-            <span
-              className="iconify pr-icons"
-              data-icon={iconPR.iconifyClass}
-              style={iconPR.style}
-              data-inline="false"
-            ></span>
-            <div className="pr-title-header">
-              <p className="pr-title">
-                <a
-                  href={pullRequest["url"]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {pullRequest["title"]}
-                </a>
-              </p>
-              <p className="pr-subtitle">{subtitleString}</p>
-            </div>
-          </div>
-          <div className="files-changed-header">
-            <p
-              className="files-changed-text"
-              style={{ backgroundColor: iconPR.style.color }}
-            >
-              {pullRequest["changedFiles"]}
-            </p>
-            <p className="files-changed-text-2">Files Changed</p>
-          </div>
-        </div>
-        <div className="pr-down">
-          <div className="changes-repo">
-            <p className="parent-repo">
-              Repository:{" "}
-              <a
-                style={{ color: iconPR.style.color }}
-                href={pullRequest["baseRepository"]["url"]}
-              >
-                {pullRequest["baseRepository"]["owner"]["login"]}/
-                {pullRequest["baseRepository"]["name"]}
-              </a>
-            </p>
-            <div className="changes-files">
-              <p className="additions-files">
-                <strong>{pullRequest["additions"]} + </strong>
-              </p>
-              <p className="deletions-files">
-                <strong>{pullRequest["deletions"]} - </strong>
-              </p>
-              {mergedBy}
-            </div>
-          </div>
-          <div className="owner-img-div">
+        <div className="pr-item-content">
+          <h3 className="pr-item-title">
+            <a href={pullRequest.url} target="_blank" rel="noopener noreferrer">
+              {pullRequest.title}
+            </a>
+          </h3>
+          <div className="pr-item-meta">
             <a
-              href={pullRequest["baseRepository"]["owner"]["url"]}
+              href={pullRequest.baseRepository.url}
               target="_blank"
               rel="noopener noreferrer"
+              className="pr-item-repo"
             >
-              <img
-                className="owner-img"
-                src={pullRequest["baseRepository"]["owner"]["avatarUrl"]}
-                alt=""
-              />
+              {repoFull}
             </a>
+            <span className="pr-meta-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="tabular">#{pullRequest.number}</span>
+            <span className="pr-meta-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="tabular">{formatDate(pullRequest.createdAt)}</span>
           </div>
         </div>
       </div>
-    );
-  }
-}
 
-export default PullRequestCard;
+      <div className="pr-item-stats">
+        <span className="pr-stat-files tabular">
+          {pullRequest.changedFiles}{" "}
+          {pullRequest.changedFiles === 1 ? "file" : "files"}
+        </span>
+        <span className="pr-stat-diff tabular">
+          <span className="pr-diff-add">+{pullRequest.additions}</span>
+          <span className="pr-diff-del">-{pullRequest.deletions}</span>
+        </span>
+        {pullRequest.mergedBy && (
+          <a
+            href={pullRequest.mergedBy.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Merged by ${pullRequest.mergedBy.login}`}
+            className="pr-avatar-link"
+          >
+            <img
+              src={pullRequest.mergedBy.avatarUrl}
+              alt={pullRequest.mergedBy.login}
+              className="pr-avatar"
+            />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}

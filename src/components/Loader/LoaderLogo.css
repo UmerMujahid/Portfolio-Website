@@ -1,4 +1,161 @@
-.raw_logo {
-  height: 305;
-  width: 440;
+.signature-loader {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.signature-loader.is-drawing {
+  opacity: 1;
+  visibility: visible;
+}
+
+.signature-stage {
+  width: 100%;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.signature-loader.is-drawing .signature-stage {
+  animation: sigSweep 2.9s cubic-bezier(0.32, 0.04, 0.58, 1) 0.08s both;
+}
+
+.signature-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.signature-ink-fill {
+  font-family: "Agustina Regular", cursive;
+  font-size: 72px;
+  fill: var(--ink);
+  opacity: 0;
+}
+
+.signature-loader.is-drawing .signature-ink-fill {
+  animation: sigFillIn 2s ease 0.45s both;
+}
+
+.signature-ink-stroke {
+  font-family: "Agustina Regular", cursive;
+  font-size: 72px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+}
+
+.signature-loader.is-drawing .signature-ink-stroke {
+  animation: sigStrokeDraw 2.9s cubic-bezier(0.32, 0.04, 0.58, 1) 0.08s both,
+    sigStrokeSoften 0.8s ease 2.45s forwards;
+}
+
+.signature-flourish-svg {
+  width: 100%;
+  height: auto;
+  margin-top: -18px;
+  display: block;
+  overflow: visible;
+}
+
+.signature-underline {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.6;
+  opacity: 0.78;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+}
+
+.signature-loader.is-drawing .signature-underline {
+  animation: sigUnderline 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.15s both;
+}
+
+@keyframes sigSweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    -webkit-clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sigStrokeDraw {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sigStrokeSoften {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.35;
+  }
+}
+
+@keyframes sigFillIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
+
+@keyframes sigUnderline {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-loader {
+    opacity: 1;
+    visibility: visible;
+  }
+  .signature-stage {
+    clip-path: inset(0 0 0 0);
+    -webkit-clip-path: inset(0 0 0 0);
+    animation: none;
+  }
+  .signature-ink-fill {
+    opacity: 1;
+    animation: none;
+  }
+  .signature-ink-stroke {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.35;
+    animation: none;
+  }
+  .signature-underline {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .signature-ink-fill,
+  .signature-ink-stroke {
+    font-size: 56px;
+  }
 }

@@ -1,0 +1,132 @@
+/* ==========================================================
+   EMBER STAGE HERO — OUTLINED WORDMARK + ENGINEERING DOT MATRIX
+   ========================================================== */
+
+.ember-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0908;
+  padding: 44px 0 40px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Subtle engineering dot-matrix grid replacing the fire/smoke */
+.ember-stage-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 146, 68, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 75% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 75% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Warm amber ambient spotlight behind the outlined typography */
+.ember-stage-glow {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 620px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 122, 26, 0.2) 0%,
+    rgba(232, 93, 4, 0.08) 46%,
+    rgba(11, 9, 8, 0) 76%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Outlined condensed display wordmark */
+.ember-stage-word {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 10vw, 136px);
+  line-height: 0.94;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 134, 48, 0.42);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  margin: 0 auto 18px;
+}
+
+/* Foreground title & controls */
+.ember-stage-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ember-stage-copy {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ember-stage-title {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ember-stage-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+.ember-stage-extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .ember-stage {
+    min-height: 230px;
+    padding: 32px 0 28px;
+  }
+
+  .ember-stage-word {
+    font-size: clamp(40px, 11.5vw, 76px);
+    margin-bottom: 12px;
+  }
+
+  .ember-stage-desc {
+    font-size: 14px;
+  }
+}

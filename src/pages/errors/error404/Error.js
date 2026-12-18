@@ -1,37 +1,33 @@
-import React, { Component } from "react";
+import React from "react";
 import Header from "../../../components/header/Header";
 import Footer from "../../../components/footer/Footer";
 import TopButton from "../../../components/topButton/TopButton";
-
+import Button from "../../../components/button/Button";
 import "./Error.css";
-import { Link } from "react-router-dom";
 
-export default class Error extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="error-main">
-        <Header theme={this.props.theme} />
-        <div className="error-class">
-          <h1>Woops</h1>
-          <h1 className="error-404">404</h1>
-          <p>The requested page is unavailable at the moment!</p>
-          <Link
-            className="main-button"
-            to="/home"
-            style={{
-              color: theme.body,
-              backgroundColor: theme.text,
-              border: `solid 1px ${theme.text}`,
-              display: "inline-flex",
-            }}
-          >
-            Go Home
-          </Link>
-        </div>
-        <Footer theme={this.props.theme} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
+export default function Error(props) {
+  return (
+    <div className="page-shell">
+      <Header theme={props.theme} />
+      <main id="main-content" className="page-main wrap error-container">
+        <p className="error-code" aria-hidden="true">
+          404
+        </p>
+        <h1 className="error-title">
+          Page not <span className="hl">found</span>
+        </h1>
+        <p className="error-desc">
+          The page you requested doesn’t exist or may have moved.
+        </p>
+        <Button
+          text="Return Home"
+          href="/home"
+          variant="primary"
+          icon={<span aria-hidden="true">↗</span>}
+        />
+      </main>
+      <Footer theme={props.theme} />
+      <TopButton theme={props.theme} />
+    </div>
+  );
 }

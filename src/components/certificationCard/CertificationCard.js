@@ -1,38 +1,50 @@
-import React, { Component } from "react";
+import React from "react";
 import "./CertificationCard.css";
 
-class CertificationCard extends Component {
-  render() {
-    const certificate = this.props.certificate;
-    const theme = this.props.theme;
-    return (
-      <div className="cert-card">
-        <div className="content">
-          <div
-            className="cert-header"
-            style={{ backgroundColor: certificate.color_code }}
-          >
-            <img
-              className="logo_img"
-              src={require(`../../assets/images/${certificate.logo_path}`)}
-              alt={certificate.alt_name}
-            />
-          </div>
-        </div>
-        <div className="cert-body">
-          <h2 className="cert-body-title" style={{ color: theme.text }}>
-            {certificate.title}
-          </h2>
-          <h3
-            className="cert-body-subtitle"
-            style={{ color: theme.secondaryText }}
-          >
-            {certificate.subtitle}
-          </h3>
-        </div>
-      </div>
-    );
-  }
-}
+export default function CertificationCard({ certificate }) {
+  const Wrapper = certificate.certificate_link ? "a" : "div";
+  const linkProps = certificate.certificate_link
+    ? {
+        href: certificate.certificate_link,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      }
+    : {};
 
-export default CertificationCard;
+  return (
+    <Wrapper className="cert-card" {...linkProps}>
+      <div
+        className={`cert-logo-box ${
+          certificate.fullBleed ? "is-fullbleed" : ""
+        }`}
+      >
+        <img
+          className="cert-logo-img"
+          src={require(`../../assets/images/${certificate.logo_path}`)}
+          alt={certificate.alt_name}
+        />
+      </div>
+      <div className="cert-body">
+        <h3 className="cert-body-title">{certificate.title}</h3>
+        <p className="cert-body-subtitle">{certificate.subtitle}</p>
+      </div>
+      {certificate.certificate_link && (
+        <span className="cert-arrow" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </span>
+      )}
+    </Wrapper>
+  );
+}

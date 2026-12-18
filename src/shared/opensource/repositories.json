@@ -1,6 +1,21 @@
 {
   "data": [
     {
+      "id": "R_kgDOV2vxqw",
+      "name": "SemiFedFlood",
+      "createdAt": "2026-11-21T15:40:59Z",
+      "url": "https://github.com/UmerMujahid/SemiFedFlood",
+      "description": "Research code for semi-supervised federated flood-area segmentation.",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Jupyter Notebook"
+          }
+        ]
+      }
+    },
+    {
       "id": "R_kgDOSO_5vQ",
       "name": "UmerMujahid",
       "createdAt": "2026-04-28T14:58:13Z",
@@ -9,6 +24,297 @@
       "isFork": false,
       "languages": {
         "nodes": []
+      }
+    },
+    {
+      "id": "R_kgDOV_Mfng",
+      "name": "ML-Comp",
+      "createdAt": "2026-11-28T12:23:21Z",
+      "url": "https://github.com/UmerMujahid/ML-Comp",
+      "description": null,
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Python"
+          },
+          {
+            "name": "Jupyter Notebook"
+          },
+          {
+            "name": "HTML"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "CSS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOVvZ9rg",
+      "name": "Academic-Time-Machine",
+      "createdAt": "2026-11-15T16:21:29Z",
+      "url": "https://github.com/UmerMujahid/Academic-Time-Machine",
+      "description": null,
+      "isFork": true,
+      "languages": {
+        "nodes": [
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "C++"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "C"
+          },
+          {
+            "name": "Java"
+          },
+          {
+            "name": "Tcl"
+          },
+          {
+            "name": "Assembly"
+          },
+          {
+            "name": "MATLAB"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "TeX"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOT-WUtA",
+      "name": "FoodLoop",
+      "createdAt": "2026-08-20T08:08:22Z",
+      "url": "https://github.com/UmerMujahid/FoodLoop",
+      "description": "A hackathon project, FoodLoop transforms perishable food surplus into community meals while tracking environmental impact in real time.Powered by Groq LLM Inference, (RAG) for food safety compliance, Agentic AI for autonomous supply-demand matching, and a microservices backend with containerized DevOps automation.",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Shell"
+          },
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "HTML"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "HCL"
+          },
+          {
+            "name": "Dockerfile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOVAssbg",
+      "name": "DefectLoupe-Smart-AI-inspection-Reports-with-Effortless-Speed",
+      "createdAt": "2026-10-08T08:51:00Z",
+      "url": "https://github.com/UmerMujahid/DefectLoupe-Smart-AI-inspection-Reports-with-Effortless-Speed",
+      "description": null,
+      "isFork": true,
+      "languages": {
+        "nodes": [
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "HTML"
+          },
+          {
+            "name": "PLpgSQL"
+          },
+          {
+            "name": "Dockerfile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOUFApZA",
+      "name": "leadforge-sprint",
+      "createdAt": "2026-08-26T14:25:11Z",
+      "url": "https://github.com/UmerMujahid/leadforge-sprint",
+      "description": "LEADFORGE Sprint — Stage 1 Lead Collection",
+      "isFork": true,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Python"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOTV_AkA",
+      "name": "Navigator-AI-Automated-Job-and-Internships-Search",
+      "createdAt": "2026-07-12T08:44:18Z",
+      "url": "https://github.com/UmerMujahid/Navigator-AI-Automated-Job-and-Internships-Search",
+      "description": "An intelligent Multi-Agent Career Intelligence System designed for computer science and software engineering students across Pakistan.",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "HTML"
+          },
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "TypeScript"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOUAVUhQ",
+      "name": "AI-Employee-OS",
+      "createdAt": "2026-08-22T06:51:25Z",
+      "url": "https://github.com/UmerMujahid/AI-Employee-OS",
+      "description": "An AI-powered business operating system designed to replace repetitive office work with intelligent digital AI employees.",
+      "isFork": true,
+      "languages": {
+        "nodes": [
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "Mako"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOT2NQgQ",
+      "name": "Custom-Agent-Skills",
+      "createdAt": "2026-08-12T10:39:08Z",
+      "url": "https://github.com/UmerMujahid/Custom-Agent-Skills",
+      "description": " Claude skills built to remove recurring manual work from actual, repeated tasks",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Python"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOTj-9Tg",
+      "name": "AI-Fashion-Sales-Assistant",
+      "createdAt": "2026-07-26T12:53:53Z",
+      "url": "https://github.com/UmerMujahid/AI-Fashion-Sales-Assistant",
+      "description": "A production ready AI-powered sales assistant for clothing brands — handles Instagram DMs, WhatsApp messages, product recommendations, and order management.",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "HTML"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOSj-pFg",
+      "name": "Portfolio-Website",
+      "createdAt": "2026-05-21T13:06:58Z",
+      "url": "https://github.com/UmerMujahid/Portfolio-Website",
+      "description": "I used an open source template to made by personal portfolio website currently live on umer-mujahid.vercel.app. Feel free to reach out and make your own.",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Dockerfile"
+          },
+          {
+            "name": "JavaScript"
+          },
+          {
+            "name": "HTML"
+          },
+          {
+            "name": "PowerShell"
+          },
+          {
+            "name": "CSS"
+          },
+          {
+            "name": "SCSS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R_kgDOTInqfw",
+      "name": "CodeCelix-Internship-Task",
+      "createdAt": "2026-06-29T14:29:43Z",
+      "url": "https://github.com/UmerMujahid/CodeCelix-Internship-Task",
+      "description": "An AI-powered system that processes customer messages and produces:  Category Classification — Complaint, Refund/Return, Sales Inquiry, Delivery Question, Account/Technical Issue, General Query, or Spam Sentiment Analysis — Positive, Neutral, or Negative Auto-Reply Generation — Professional, empathetic responses",
+      "isFork": false,
+      "languages": {
+        "nodes": [
+          {
+            "name": "Python"
+          }
+        ]
       }
     },
     {
@@ -60,36 +366,6 @@
       }
     },
     {
-      "id": "R_kgDOSj-pFg",
-      "name": "Portfolio-Website",
-      "createdAt": "2026-05-21T13:06:58Z",
-      "url": "https://github.com/UmerMujahid/Portfolio-Website",
-      "description": "I used an open source template to made by personal portfolio website currently live on umer-mujahid.vercel.app. Feel free to reach out and make your own.",
-      "isFork": false,
-      "languages": {
-        "nodes": [
-          {
-            "name": "Dockerfile"
-          },
-          {
-            "name": "JavaScript"
-          },
-          {
-            "name": "HTML"
-          },
-          {
-            "name": "PowerShell"
-          },
-          {
-            "name": "CSS"
-          },
-          {
-            "name": "SCSS"
-          }
-        ]
-      }
-    },
-    {
       "id": "R_kgDOSfQg3Q",
       "name": "Github-Dev-Card-Generator",
       "createdAt": "2026-05-16T14:00:37Z",
@@ -112,9 +388,9 @@
     },
     {
       "id": "R_kgDOSdidfQ",
-      "name": "AI-Models-Semester-Project",
+      "name": "NSC-Lung-Cancer-Classification",
       "createdAt": "2026-05-14T15:39:47Z",
-      "url": "https://github.com/UmerMujahid/AI-Models-Semester-Project",
+      "url": "https://github.com/UmerMujahid/NSC-Lung-Cancer-Classification",
       "description": "6th Semester Project involving training CNN 2D, Bi-LSTM models form scratch and Fine-Tuning MobileNetV2 model for classification and regression purposes.",
       "isFork": false,
       "languages": {
@@ -190,9 +466,9 @@
     },
     {
       "id": "R_kgDOSG6YDg",
-      "name": "Email-Analyzer",
+      "name": "AI-Powered-Email-Analyzer",
       "createdAt": "2026-04-19T16:11:41Z",
-      "url": "https://github.com/UmerMujahid/Email-Analyzer",
+      "url": "https://github.com/UmerMujahid/AI-Powered-Email-Analyzer",
       "description": "An intelligent tool that securely scans your inbox to automatically identify, rank, and summarize valuable opportunities like job offers and sponsorships.",
       "isFork": false,
       "languages": {

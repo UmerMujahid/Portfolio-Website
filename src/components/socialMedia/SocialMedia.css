@@ -1,75 +1,41 @@
-/* ============================================
-   SOCIAL MEDIA ICONS — GLASSMORPHIC CIRCLES
-   ============================================ */
-
 .social-media-div {
-  font-size: 1.8em;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 16px 0;
+  gap: 10px;
 }
 
-/* Each icon button link */
-.icon-button {
-  position: relative;
+.social-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  font-size: 15px;
   text-decoration: none;
-
-  /* Glassmorphic dark circle */
-  background: rgba(30, 33, 48, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 176, 0, 0.2);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-bottom: 8px;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease),
+    color 180ms var(--ease), transform 160ms var(--ease);
 }
 
-.icon-button i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  color: var(--cyber-text-muted);
-  transition: color 0.22s ease;
-  /* Reset background — no inherited dark backgrounds */
-  background: transparent !important;
-  border-radius: 0;
-  width: auto;
-  height: auto;
-  line-height: 1;
-  margin: 0;
+.social-icon-btn:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-/* Hover — neon amber glow */
-.icon-button:hover {
-  background: rgba(255, 176, 0, 0.1);
-  border-color: rgba(255, 176, 0, 0.6);
-  box-shadow: 0 0 10px rgba(255, 176, 0, 0.35);
-  transform: translateY(-4px) scale(1.08);
+.on-white .social-icon-btn {
+  background-color: #f4f1ed;
+  border-color: rgba(20, 20, 20, 0.12);
+  color: #141414;
 }
 
-.icon-button:hover i {
-  color: var(--cyber-amber);
-}
-
-/* ---- Media Query ---- */
-@media (max-width: 768px) {
-  .social-media-div {
-    justify-content: center;
-  }
-
-  .icon-button {
-    width: 40px;
-    height: 40px;
-  }
-
-  .icon-button i {
-    font-size: 1rem;
-  }
+.on-white .social-icon-btn:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
 }

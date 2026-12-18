@@ -1,107 +1,126 @@
-import React, { Component } from "react";
+import React, { useState } from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
+import EmberHero from "../../components/emberHero/EmberHero";
 import TopButton from "../../components/topButton/TopButton";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
 import Button from "../../components/button/Button";
-import AddressImg from "./AddressImg";
 import ArrowNavigation from "../../components/arrowNavigation/ArrowNavigation";
+import umerContactPortrait from "../../assets/images/umer-contact-portrait.jpg";
 import "./ContactComponent.css";
-import { contactPageData } from "../../portfolio.js";
+import { contactPageData, contactInfo } from "../../portfolio.js";
 
 const ContactData = contactPageData.contactSection;
 const addressSection = contactPageData.addressSection;
 const phoneSection = contactPageData.phoneSection;
 
-class Contact extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="contact-main">
-        <Header theme={theme} />
-        <div className="basic-contact">
-          <div className="contact-heading-div">
-            <div className="contact-heading-img-div">
-              <div
-                className="profile-image-frame"
-                style={{ borderColor: theme.imageHighlight }}
-              >
-                <img
-                  src={require(`../../assets/images/${ContactData["profile_image_path"]}`)}
-                  alt=""
-                />
-              </div>
-            </div>
-            <div className="contact-heading-text-div">
-              <h1
-                className="contact-heading-text"
-                style={{ color: theme.text }}
-              >
-                {ContactData["title"]}
-              </h1>
-              <p
-                className="contact-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {ContactData["description"]}
-              </p>
-              <SocialMedia theme={theme} />
-              <div className="resume-btn-div">
-                <Button text="See My Resume" href="/resume" theme={theme} />
-              </div>
-            </div>
-          </div>
+export default function Contact(props) {
+  const [copied, setCopied] = useState(false);
 
-          <div className="address-heading-div">
-            <div className="contact-heading-img-div">
-              {/* <img
-											src={require(`../../assets/images/${addressSection["avatar_image_path"]}`)}
-											alt=""
-										/> */}
-              <AddressImg theme={theme} />
+  const handleCopyEmail = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(contactInfo.email_address).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
+  return (
+    <div className="page-shell">
+      <Header theme={props.theme} />
+      <main id="main-content" className="page-main">
+        <EmberHero
+          word="CONTACT"
+          eyebrow="Direct channels & collaboration"
+          title="Get in"
+          highlight="Touch"
+          description={ContactData.description}
+        >
+          <Button
+            text="View Resume"
+            href="/resume"
+            variant="primary"
+            icon={<span aria-hidden="true">↗</span>}
+          />
+        </EmberHero>
+
+        <div className="ember-section wrap">
+          <div className="contact-layout">
+            {/* Studio portrait card */}
+            <div className="contact-portrait-card">
+              <img
+                src={umerContactPortrait}
+                alt="Umer Mujahid portrait"
+                className="contact-portrait-img"
+              />
             </div>
-            <div className="address-heading-text-div">
-              <h1
-                className="address-heading-text"
-                style={{ color: theme.text }}
-              >
-                {addressSection["title"]}
-              </h1>
-              <p
-                className="contact-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {addressSection["subtitle"]}
-              </p>
-              <h1
-                className="address-heading-text"
-                style={{ color: theme.text }}
-              >
-                {phoneSection["title"]}
-              </h1>
-              <p
-                className="contact-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {phoneSection["subtitle"]}
-              </p>
-              <div className="address-btn-div">
-                <Button
-                  text="Visit on Google Maps"
-                  newTab={true}
-                  href={addressSection.location_map_link}
-                  theme={theme}
-                />
+
+            {/* Direct details */}
+            <div className="contact-details-card">
+              <dl className="contact-spec-list">
+                <div className="contact-spec-row">
+                  <dt className="contact-spec-label">Email</dt>
+                  <dd className="contact-spec-value contact-email-row">
+                    <a href={`mailto:${contactInfo.email_address}`}>
+                      {contactInfo.email_address}
+                    </a>
+                    <button
+                      type="button"
+                      className="copy-email-btn"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                    >
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  </dd>
+                </div>
+
+                <div className="contact-spec-row">
+                  <dt className="contact-spec-label">{phoneSection.title}</dt>
+                  <dd className="contact-spec-value tabular">
+                    <a
+                      href={`tel:${phoneSection.subtitle.replace(/\s+/g, "")}`}
+                    >
+                      {phoneSection.subtitle}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="contact-spec-row">
+                  <dt className="contact-spec-label">{addressSection.title}</dt>
+                  <dd className="contact-spec-value contact-email-row">
+                    <span>{addressSection.subtitle}</span>
+                    <a
+                      href={addressSection.location_map_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-maps-link"
+                    >
+                      Google Maps ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="contact-social-block">
+                <span className="contact-spec-label">Social Profiles</span>
+                <SocialMedia theme={props.theme} />
               </div>
             </div>
           </div>
         </div>
-        <ArrowNavigation theme={theme} nextPage="/home" nextText="Home" />
-        <Footer theme={this.props.theme} onToggle={this.props.onToggle} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
-}
+      </main>
 
-export default Contact;
+      <ArrowNavigation
+        theme={props.theme}
+        prevPage="/opensource"
+        prevText="Open Source"
+        nextPage="/home"
+        nextText="Home"
+      />
+      <Footer theme={props.theme} />
+      <TopButton theme={props.theme} />
+    </div>
+  );
+}

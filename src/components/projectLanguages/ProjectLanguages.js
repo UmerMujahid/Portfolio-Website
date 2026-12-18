@@ -1,42 +1,14 @@
-import React, { Component } from "react";
+import React from "react";
 import "./ProjectLanguages.css";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
-class ProjectLanguages extends Component {
-  render() {
-    return (
-      <div>
-        <div className="software-skills-main-div">
-          <ul className="dev-icons-languages">
-            {this.props.logos.map((logo) => {
-              return (
-                <OverlayTrigger
-                  key={logo.name}
-                  placement={"top"}
-                  overlay={
-                    <Tooltip id={`tooltip-top`}>
-                      <strong>{logo.name}</strong>
-                    </Tooltip>
-                  }
-                >
-                  <li
-                    className="software-skill-inline-languages"
-                    name={logo.skillName}
-                  >
-                    <span
-                      className="iconify"
-                      data-icon={logo.iconifyClass}
-                      data-inline="false"
-                    ></span>
-                  </li>
-                </OverlayTrigger>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    );
-  }
+export default function ProjectLanguages({ logos = [] }) {
+  return (
+    <div className="project-lang-tags">
+      {logos.slice(0, 3).map((logo) => (
+        <span key={logo.name} className="project-lang-tag">
+          {logo.name}
+        </span>
+      ))}
+    </div>
+  );
 }
-
-export default ProjectLanguages;

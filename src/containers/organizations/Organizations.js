@@ -1,25 +1,18 @@
-import React, { Component } from "react";
+import React from "react";
 import "./Organizations.css";
 import OrganizationList from "../../components/organizationList/OrganizationList";
 import OrganizationsData from "../../shared/opensource/organizations.json";
 
-class Organizations extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div id="organizations">
-        <div className="organizations-header-div">
-          <h1
-            className="organizations-header"
-            style={{ color: theme.imageHighlight }}
-          >
-            Contributed Organizations
-          </h1>
-        </div>
-        <OrganizationList logos={OrganizationsData["data"]} />
+export default function Organizations() {
+  return (
+    <section className="orgs-section" id="organizations">
+      <div className="orgs-header">
+        <h2 className="orgs-title">Ecosystem & communities</h2>
+        <span className="orgs-count tabular">
+          {OrganizationsData.data.length} organizations
+        </span>
       </div>
-    );
-  }
+      <OrganizationList logos={OrganizationsData.data} />
+    </section>
+  );
 }
-
-export default Organizations;

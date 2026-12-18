@@ -1,66 +1,69 @@
-import React, { Component } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 import "./Skills.css";
-import SoftwareSkill from "../../components/softwareSkills/SoftwareSkill";
 import { skills } from "../../portfolio";
-import DataScienceImg from "./DataScienceImg";
-import FullStackImg from "./FullStackImg";
-import CloudInfraImg from "./CloudInfraImg";
-import DesignImg from "./DesignImg";
+import Reveal from "../../components/reveal/Reveal";
 
-function GetSkillSvg(props) {
-  if (props.fileName === "DataScienceImg")
-    return <DataScienceImg theme={props.theme} />;
-  else if (props.fileName === "FullStackImg")
-    return <FullStackImg theme={props.theme} />;
-  else if (props.fileName === "CloudInfraImg")
-    return <CloudInfraImg theme={props.theme} />;
-  return <DesignImg theme={props.theme} />;
-}
+export default function SkillSection() {
+  return (
+    <div className="services-grid">
+      {skills.data.map((skill, idx) => (
+        <Reveal
+          key={skill.title}
+          delay={idx}
+          as="article"
+          className="service-glass-card"
+        >
+          <div className="service-card-head">
+            <h3 className="service-card-title">{skill.title}</h3>
+          </div>
 
-class SkillSection extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div>
-        {skills.data.map((skill, i) => {
-          return (
-            <div key={i} className="skills-main-div">
-              {/* SVG Illustration — smaller */}
-              <div className="skills-image-div">
-                <GetSkillSvg fileName={skill.fileName} theme={theme} />
-              </div>
+          <div className="service-card-body">
+            <ul className="service-points">
+              {skill.skills.map((line, j) => (
+                <li key={j}>{line}</li>
+              ))}
+            </ul>
 
-              {/* Skill card on the right */}
-              <div className="skills-text-div">
-                <div className="skills-card">
-                  <h1
-                    className="skills-heading"
-                    style={{ color: theme.imageHighlight }}
-                  >
-                    {skill.title}
-                  </h1>
-                  <SoftwareSkill logos={skill.softwareSkills} />
-                  <div>
-                    {skill.skills.map((skillSentence, j) => {
-                      return (
-                        <p
-                          key={j}
-                          className="subTitle skills-text"
-                          style={{ color: theme.secondaryText }}
-                        >
-                          {skillSentence}
-                        </p>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+            <div className="service-tools-strip">
+              {skill.softwareSkills.map((tool) => (
+                <span key={tool.skillName} className="service-tool-pill">
+                  {tool.fontAwesomeClassname && (
+                    <span
+                      className="iconify service-tool-icon"
+                      data-icon={tool.fontAwesomeClassname}
+                      style={tool.style}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{tool.skillName}</span>
+                </span>
+              ))}
             </div>
-          );
-        })}
-      </div>
-    );
-  }
-}
+          </div>
 
-export default SkillSection;
+          <Link
+            to="/projects"
+            className="service-corner-btn"
+            aria-label={`Explore ${skill.title} projects`}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}

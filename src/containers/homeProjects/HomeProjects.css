@@ -1,0 +1,64 @@
+/* ==========================================================
+   HOME DARK EMBER PROJECTS SHOWCASE BAND
+   ========================================================== */
+
+.home-proj-band {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0908;
+  border-radius: 40px 40px 0 0;
+  padding: 76px 0 72px;
+  color: var(--ink);
+}
+
+.home-proj-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 146, 68, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45),
+    transparent 70%
+  );
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.home-proj-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.home-proj-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.home-proj-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.home-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .home-proj-band {
+    border-radius: 28px 28px 0 0;
+    padding: 52px 0 48px;
+  }
+
+  .home-proj-grid {
+    grid-template-columns: 1fr;
+  }
+}

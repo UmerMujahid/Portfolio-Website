@@ -1,121 +1,63 @@
-import React, { Component } from "react";
+import React from "react";
+import Reveal from "../reveal/Reveal";
 import "./ExperienceCard.css";
 
-class ExperienceCard extends Component {
-  render() {
-    const experience = this.props.experience;
-    const index = this.props.index;
-    const totalCards = this.props.totalCards;
-    const theme = this.props.theme;
-    return (
-      <div
-        className="experience-list-item"
-        style={{ marginTop: index === 0 ? 0 : 40 }}
-      >
-        {/* Logo */}
-        <div className="experience-card-logo-div">
+export default function ExperienceCard({
+  experience,
+  index = 0,
+  isLast = false,
+}) {
+  const isDarkLogo = experience.logo_path === "logitrix.png";
+  const isOrange = index % 2 === 0;
+
+  return (
+    <Reveal delay={Math.min(index, 5)} className="ember-tl-row">
+      {/* Left timeline track */}
+      <div className="ember-tl-track" aria-hidden="true">
+        <span
+          className={`ember-tl-node ${isOrange ? "is-orange" : "is-muted"}`}
+        />
+        {!isLast && <span className="ember-tl-line" />}
+      </div>
+
+      {/* Right Ember card */}
+      <article className="ember-exp-card">
+        <div className={`ember-exp-logo ${isDarkLogo ? "is-dark" : ""}`}>
           <img
-            className={`experience-card-logo ${
-              experience["logo_path"] === "ijt.png" ||
-              experience["logo_path"] === "ecom.png" ||
-              experience["logo_path"] === "mern1.png"
-                ? "contain"
-                : ""
-            }`}
-            src={require(`../../assets/images/${experience["logo_path"]}`)}
-            alt=""
+            src={require(`../../assets/images/${experience.logo_path}`)}
+            alt={experience.company}
           />
         </div>
 
-        {/* Timeline stepper */}
-        <div className="experience-card-stepper">
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              backgroundColor: "#ffb000",
-              borderRadius: 50,
-              zIndex: 100,
-              boxShadow: "0 0 10px rgba(255,176,0,0.5)",
-            }}
-          />
-          {index !== totalCards - 1 && (
-            <div
-              style={{
-                height: 190,
-                width: 1,
-                backgroundColor: "rgba(255,176,0,0.25)",
-                position: "absolute",
-                marginTop: 20,
-              }}
-            />
-          )}
-        </div>
-
-        {/* Card */}
-        <div style={{ display: "flex", flexDirection: "row" }}>
-          <div
-            className="arrow-left"
-            style={{ borderRight: `10px solid rgba(255,176,0,0.3)` }}
-          ></div>
-          <div className="experience-card">
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h3
-                  className="experience-card-title"
-                  style={{ color: theme.imageHighlight }}
-                >
-                  {experience["title"]}
-                </h3>
-                <p
-                  className="experience-card-company"
-                  style={{ color: theme.text }}
-                >
+        <div className="ember-exp-body">
+          <div className="ember-exp-top">
+            <div>
+              <h3 className="ember-exp-title">{experience.title}</h3>
+              <p className="ember-exp-company">
+                {experience.company_url ? (
                   <a
-                    href={experience["company_url"]}
+                    href={experience.company_url}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {experience["company"]}
+                    {experience.company} ↗
                   </a>
-                </p>
-              </div>
-              <div>
-                <div className="experience-card-heading-right">
-                  <p
-                    className="experience-card-duration"
-                    style={{ color: theme.secondaryText }}
-                  >
-                    {experience["duration"]}
-                  </p>
-                  <p
-                    className="experience-card-location"
-                    style={{ color: theme.secondaryText }}
-                  >
-                    {experience["location"]}
-                  </p>
-                </div>
-              </div>
+                ) : (
+                  <span>{experience.company}</span>
+                )}
+              </p>
             </div>
-
-            {/* Description — now properly styled with theme color */}
-            <div
-              className="experience-card-description"
-              style={{ color: theme.secondaryText }}
-            >
-              {experience["description"]}
+            <div className="ember-exp-meta">
+              <span className="chip is-orange tabular">
+                {experience.duration}
+              </span>
+              <span className="ember-exp-loc">{experience.location}</span>
             </div>
           </div>
-        </div>
-      </div>
-    );
-  }
-}
 
-export default ExperienceCard;
+          <p className="ember-exp-desc">{experience.description}</p>
+        </div>
+      </article>
+    </Reveal>
+  );
+}

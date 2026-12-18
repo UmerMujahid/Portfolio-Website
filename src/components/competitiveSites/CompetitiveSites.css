@@ -1,75 +1,34 @@
-/* ============================================
-   COMPETITIVE SITES ICONS — CYBER THEME
-   (Education page profile links: GitHub, LinkedIn, Kaggle)
-   ============================================ */
-
-.competitive-sites-main-div {
-  margin-top: 16px;
-}
-
-.dev-icons {
-  padding-left: 0;
-  list-style: none;
-  font-size: 3.2rem;
-  margin-bottom: 0;
-  margin-top: 0;
+.profile-links-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 10px;
+}
+
+.profile-link-chip {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.competitive-sites-inline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 8px;
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-  transition: all 0.25s ease;
-}
-
-.competitive-sites-inline a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(30, 33, 48, 0.8);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  transition: all 0.25s ease;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-2);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease),
+    color 180ms var(--ease);
 }
 
-.competitive-sites-inline a:hover {
-  background: rgba(0, 240, 255, 0.1);
-  border-color: rgba(0, 240, 255, 0.6);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
-  transform: translateY(-4px);
+.profile-link-chip:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
 }
 
-/* Iconify span — force visible color */
-.competitive-sites-inline .iconify {
-  font-size: 1.8rem;
-  color: var(--cyber-text-muted) !important;
-  transition: color 0.22s ease, filter 0.22s ease;
-  filter: brightness(1.4);
-}
-
-.competitive-sites-inline a:hover .iconify {
-  color: var(--cyber-cyan) !important;
-  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.5)) brightness(1.8);
-}
-
-/* Fallback i tags */
-.competitive-sites-inline > i {
-  color: var(--cyber-text-muted);
-  transition: color 0.22s ease;
-  font-size: 1.6rem;
-}
-
-.competitive-sites-inline:hover > i {
-  color: var(--cyber-cyan);
+.profile-link-icon {
+  width: 16px;
+  height: 16px;
 }

@@ -1,172 +1,92 @@
-/* ============================================
-   CERTIFICATION CARD — HOLOGRAPHIC DATA CHIP
-   ============================================ */
-
 .cert-card {
-  width: 30%;
-  display: inline-block;
-  text-align: center;
-  border-radius: 8px;
-  margin-bottom: 28px;
-  flex: 0 0 30%;
-  position: relative;
-  overflow: hidden;
-
-  /* Glassy chip */
-  background: rgba(17, 19, 24, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--cyber-border-faint);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
-    inset 0 0 30px rgba(255, 176, 0, 0.02);
-  transition: var(--transition-normal);
-}
-
-/* Blueprint corner clips */
-.cert-card::before,
-.cert-card::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  z-index: 2;
-}
-.cert-card::before {
-  top: 0;
-  left: 0;
-  border-top: 2px solid var(--cyber-amber);
-  border-left: 2px solid var(--cyber-amber);
-}
-.cert-card::after {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid var(--cyber-amber);
-  border-right: 2px solid var(--cyber-amber);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 22, 19, 0.9) 0%,
+    rgba(17, 13, 11, 0.96) 100%
+  );
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
 }
 
 .cert-card:hover {
-  border-color: rgba(255, 176, 0, 0.35);
-  transform: translateY(-6px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), var(--glow-amber-sm);
+  border-color: var(--orange-line);
+  transform: translateY(-2px);
+  color: #ffffff;
 }
 
-/* ---- Header with logo ---- */
-.cert-header {
-  margin: 0;
-  border-radius: 7px 7px 0 0;
-  border-bottom: 1px solid var(--cyber-border-faint);
-  padding: 8px 0;
+.cert-logo-box {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background-color: #efe9e3;
+  border: 1px solid var(--line);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.logo_img {
-  margin: 4px;
-  width: auto;
-  height: 90px;
-  filter: drop-shadow(0 0 8px rgba(255, 176, 0, 0.15));
-  transition: filter 0.25s ease;
+.cert-logo-box.is-fullbleed {
+  padding: 0;
+  overflow: hidden;
+  background-color: transparent;
 }
 
-.cert-card:hover .logo_img {
-  filter: drop-shadow(0 0 12px rgba(255, 176, 0, 0.35));
+.cert-logo-box.is-fullbleed .cert-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* ---- Text body ---- */
+.cert-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .cert-body {
-  margin: 0;
-  padding: 10px 8px;
+  flex: 1;
+  min-width: 0;
 }
 
 .cert-body-title {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 600;
-  margin: 8px;
-  color: var(--cyber-text);
+  font-size: 16px;
   line-height: 1.3;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
 }
 
 .cert-body-subtitle {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--cyber-text-muted);
-  margin: 6px;
-  letter-spacing: 0.04em;
-}
-
-/* ---- Hover reveal overlay — holographic reveal ---- */
-.content {
-  position: relative;
-  width: 100%;
-  margin: auto;
-  overflow: hidden;
-}
-
-.content .content-overlay {
-  background: linear-gradient(
-    135deg,
-    rgba(13, 14, 18, 0.92) 0%,
-    rgba(17, 19, 24, 0.95) 50%,
-    rgba(13, 14, 18, 0.92) 100%
-  );
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  border: 1px solid var(--cyber-amber);
-  box-shadow: inset 0 0 24px rgba(255, 176, 0, 0.08);
-}
-
-.content:hover .content-overlay {
-  opacity: 1;
-}
-
-.content-details {
-  position: absolute;
-  text-align: center;
-  padding: 0 1em;
-  width: 100%;
-  top: 50%;
-  left: 50%;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease, top 0.3s ease;
-  pointer-events: none;
-}
-
-.content:hover .content-details {
-  top: 50%;
-  left: 50%;
-  opacity: 1;
-}
-
-.content-details h3 {
-  color: var(--cyber-amber);
-  font-weight: 600;
-  font-family: var(--font-mono);
-  letter-spacing: 0.12em;
-  margin-bottom: 0.5em;
-  text-transform: uppercase;
   font-size: 13px;
-  text-shadow: var(--glow-amber-sm);
+  color: var(--ink-3);
 }
 
-.content-details p {
-  color: var(--cyber-cyan);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  opacity: 0.8;
+.cert-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
 
-.fadeIn-top {
-  top: 20%;
-}
-
-/* ============================================
-   MEDIA QUERIES
-   ============================================ */
-@media (max-width: 768px) {
-  .cert-card {
-    width: 100%;
-    flex: 0 0 100%;
-  }
+.cert-card:hover .cert-arrow {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
 }

@@ -1,13 +1,24 @@
-.experience-accord {
-  margin: 15px 5%;
+.ember-exp-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
 }
 
-.accord-panel {
-  font-family: "Google Sans Regular";
+.ember-exp-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-@media (max-width: 768px) {
-  .experience-accord {
-    margin: 20px;
-  }
+.ember-exp-group-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ember-exp-timeline {
+  display: flex;
+  flex-direction: column;
 }
